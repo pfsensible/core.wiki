@@ -1,0 +1,134 @@
+# pfsense_rule
+```
+> PFSENSE_RULE    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_rule.py)
+
+        Manage pfSense rules
+
+  * This module is maintained by The Ansible Community
+OPTIONS (= is mandatory):
+
+- ackqueue
+        QOS acknowledge queue
+        [Default: (null)]
+        type: str
+
+= action
+        The action of the rule
+        (Choices: pass, block, reject)[Default: pass]
+        type: str
+
+- after
+        Rule to go after, or "top"
+        [Default: (null)]
+        type: str
+
+- before
+        Rule to go before, or "bottom"
+        [Default: (null)]
+        type: str
+
+= destination
+        The destination address, in [!]{IP,HOST,ALIAS,any,(self)}[:port], IP:INTERFACE or NET:INTERFACE format
+        [Default: None]
+        type: str
+
+- direction
+        Direction floating rule applies to
+        (Choices: any, in, out)[Default: (null)]
+        type: str
+
+- disabled
+        Is the rule disabled
+        [Default: False]
+        type: bool
+
+- floating
+        Is the rule floating
+        [Default: (null)]
+        type: bool
+
+- gateway
+        Leave as 'default' to use the system routing table or choose a gateway to utilize policy based routing.
+        [Default: default]
+        type: str
+
+- in_queue
+        Limiter queue for traffic coming into the chosen interface
+        [Default: (null)]
+        type: str
+
+= interface
+        The interface for the rule
+
+        type: str
+
+- ipprotocol
+        The IP protocol
+        (Choices: inet, inet46, inet6)[Default: inet]
+        type: str
+
+- log
+        Log packets matched by rule
+        [Default: (null)]
+        type: bool
+
+= name
+        The name the rule
+        [Default: None]
+        type: str
+
+- out_queue
+        Limiter queue for traffic leaving the chosen interface
+        [Default: (null)]
+        type: str
+
+- protocol
+        The protocol
+        (Choices: any, tcp, udp, tcp/udp, icmp, igmp)[Default: any]
+        type: str
+
+- queue
+        QOS default queue
+        [Default: (null)]
+        type: str
+
+= source
+        The source address, in [!]{IP,HOST,ALIAS,any,(self)}[:port], IP:INTERFACE or NET:INTERFACE format
+        [Default: None]
+        type: str
+
+- state
+        State in which to leave the rule
+        (Choices: present, absent)[Default: present]
+        type: str
+
+- statetype
+        State type
+        (Choices: keep state, sloppy state, synproxy state, none)[Default: keep state]
+        type: str
+
+
+AUTHOR: Orion Poplawski (@opoplawski), Frederic Bor (@f-bor)
+        METADATA:
+          status:
+          - preview
+          supported_by: community
+        
+
+EXAMPLES:
+
+- name: "Add Internal DNS out rule"
+  pfsense_rule:
+    name: 'Allow Internal DNS traffic out'
+    action: pass
+    interface: lan
+    ipprotocol: inet
+    protocol: udp
+    source: dns_int
+    destination: any:53
+    after: 'Allow proxies out'
+    state: present
+
+
+RETURN VALUES:
+```
