@@ -18,7 +18,7 @@ OPTIONS (= is mandatory):
         type: str
 
 = dhgroup
-        DH group. , DH groups 1, 2, 22, 23, and 24 provide weak security and should be avoided.
+        DH group. DH groups 1, 2, 22, 23, and 24 provide weak security and should be avoided.
         (Choices: 1, 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 28, 29, 30)
         type: int
 
@@ -33,7 +33,7 @@ OPTIONS (= is mandatory):
         type: str
 
 - key_length
-        Encryption key_length
+        Encryption key length
         (Choices: 64, 96, 128, 192, 256)[Default: (null)]
         type: int
 
