@@ -28,7 +28,7 @@ OPTIONS (= is mandatory):
         type: str
 
 = destination
-        The destination address, in [!]{IP,HOST,ALIAS,any,(self)}[:port], IP:INTERFACE or NET:INTERFACE format
+        The destination address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}[:port] format.
         [Default: None]
         type: str
 
@@ -93,7 +93,7 @@ OPTIONS (= is mandatory):
         type: str
 
 = source
-        The source address, in [!]{IP,HOST,ALIAS,any,(self)}[:port], IP:INTERFACE or NET:INTERFACE format
+        The source address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}[:port] format.
         [Default: None]
         type: str
 
@@ -127,6 +127,17 @@ EXAMPLES:
     source: dns_int
     destination: any:53
     after: 'Allow proxies out'
+    state: present
+- name: "Allow inbound port range"
+  pfsense_rule:
+    name: 'Allow inbound port range'
+    action: pass
+    interface: wan
+    ipprotocol: inet
+    protocol: tcp
+    source: any
+    destination: NET:lan:4000-5000
+    after: 'Allow Internal DNS traffic out'
     state: present
 
 
