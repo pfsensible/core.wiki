@@ -1,8 +1,7 @@
-# pfsense_aggregate
 ```
 > PFSENSE_AGGREGATE    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_aggregate.py)
 
-        Manage multiple pfSense rules or aliases
+        Manage multiple pfSense aliases, rules, rule separators, interfaces and vlans
 
   * This module is maintained by The Ansible Community
 OPTIONS (= is mandatory):
@@ -33,7 +32,6 @@ OPTIONS (= is mandatory):
             - absent
             default: present
             description: State in which to leave the alias
-            required: true
             type: str
           type:
             choices:
@@ -75,11 +73,9 @@ OPTIONS (= is mandatory):
             type: str
           enable:
             description: Enable interface.
-            required: true
             type: bool
           interface:
             description: Network port to which assign the interface.
-            required: true
             type: str
           ipv4_address:
             description: IPv4 Address.
@@ -128,7 +124,6 @@ OPTIONS (= is mandatory):
             - absent
             default: present
             description: State in which to leave the interface.
-            required: true
             type: str
         
         type: list
@@ -157,7 +152,6 @@ OPTIONS (= is mandatory):
             type: bool
           interface:
             description: The interface for the separator
-            required: true
             type: str
           name:
             description: The name of the separator
@@ -169,7 +163,6 @@ OPTIONS (= is mandatory):
             - absent
             default: present
             description: State in which to leave the separator
-            required: true
             type: str
         
         type: list
@@ -188,7 +181,6 @@ OPTIONS (= is mandatory):
             - reject
             default: pass
             description: The action of the rule
-            required: true
             type: str
           after:
             description: Rule to go after, or "top"
@@ -200,7 +192,6 @@ OPTIONS (= is mandatory):
             default: null
             description: The destination address, in [!]{IP,HOST,ALIAS,any,(self)}[:port],
               IP:INTERFACE or NET:INTERFACE format
-            required: true
             type: str
           direction:
             choices:
@@ -220,6 +211,16 @@ OPTIONS (= is mandatory):
             default: default
             description: Leave as 'default' to use the system routing table or choose a gateway
               to utilize policy based routing.
+            type: str
+          icmptype:
+            default: any
+            description: One or more of these ICMP subtypes may be specified, separated by
+              comma, or any for all of them. The types must match ip protocol. althost, dataconv,
+              echorep, echoreq, fqdnrep, fqdnreq, groupqry, grouprep, groupterm, inforep,
+              inforeq, ipv6-here, ipv6-where, listendone, listenrep, listqry, maskrep, maskreq,
+              mobredir, mobregrep, mobregreq, mtrace, mtraceresp, neighbradv, neighbrsol,
+              niqry, nirep, paramprob, photuris, redir, routeradv, routersol, routrrenum,
+              skip, squench, timerep, timereq, timex, toobig, trace, unreach, wrurep, wrureq
             type: str
           in_queue:
             description: Limiter queue for traffic coming into the chosen interface
@@ -265,7 +266,6 @@ OPTIONS (= is mandatory):
             default: null
             description: The source address, in [!]{IP,HOST,ALIAS,any,(self)}[:port], IP:INTERFACE
               or NET:INTERFACE format
-            required: true
             type: str
           state:
             choices:
@@ -283,6 +283,9 @@ OPTIONS (= is mandatory):
             default: keep state
             description: State type
             type: str
+          tracker:
+            description: Rule tracking ID. Defaults to timestamp of rule creation.
+            type: int
         
         type: list
 
@@ -309,7 +312,6 @@ OPTIONS (= is mandatory):
             - absent
             default: present
             description: State in which to leave the vlan
-            required: true
             type: str
           vlan_id:
             description: The vlan tag. Must be between 1 and 4094.
