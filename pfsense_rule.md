@@ -1,4 +1,3 @@
-# pfsense_rule
 ```
 > PFSENSE_RULE    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_rule.py)
 
@@ -12,7 +11,7 @@ OPTIONS (= is mandatory):
         [Default: (null)]
         type: str
 
-= action
+- action
         The action of the rule
         (Choices: pass, block, reject)[Default: pass]
         type: str
@@ -27,7 +26,7 @@ OPTIONS (= is mandatory):
         [Default: (null)]
         type: str
 
-= destination
+- destination
         The destination address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}[:port] format.
         [Default: None]
         type: str
@@ -50,6 +49,14 @@ OPTIONS (= is mandatory):
 - gateway
         Leave as 'default' to use the system routing table or choose a gateway to utilize policy based routing.
         [Default: default]
+        type: str
+
+- icmptype
+        One or more of these ICMP subtypes may be specified, separated by comma, or any for all of them. The types must match ip protocol. althost, dataconv, echorep, echoreq, fqdnrep,
+        fqdnreq, groupqry, grouprep, groupterm, inforep, inforeq, ipv6-here, ipv6-where, listendone, listenrep, listqry, maskrep, maskreq, mobredir, mobregrep, mobregreq, mtrace,
+        mtraceresp, neighbradv, neighbrsol, niqry, nirep, paramprob, photuris, redir, routeradv, routersol, routrrenum, skip, squench, timerep, timereq, timex, toobig, trace, unreach,
+        wrurep, wrureq
+        [Default: any]
         type: str
 
 - in_queue
@@ -92,7 +99,7 @@ OPTIONS (= is mandatory):
         [Default: (null)]
         type: str
 
-= source
+- source
         The source address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}[:port] format.
         [Default: None]
         type: str
@@ -106,6 +113,11 @@ OPTIONS (= is mandatory):
         State type
         (Choices: keep state, sloppy state, synproxy state, none)[Default: keep state]
         type: str
+
+- tracker
+        Rule tracking ID. Defaults to timestamp of rule creation.
+        [Default: (null)]
+        type: int
 
 
 AUTHOR: Orion Poplawski (@opoplawski), Frederic Bor (@f-bor)
