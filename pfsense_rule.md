@@ -27,7 +27,12 @@ OPTIONS (= is mandatory):
         type: str
 
 - destination
-        The destination address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}[:port] format.
+        The destination address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE} format.
+        [Default: None]
+        type: str
+
+- destination_port
+        The destination port(s), separated by dash in case of range
         [Default: None]
         type: str
 
@@ -100,7 +105,12 @@ OPTIONS (= is mandatory):
         type: str
 
 - source
-        The source address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}[:port] format.
+        The source address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE} format.
+        [Default: None]
+        type: str
+
+- source_port
+        The source port(s), separated by dash in case of range
         [Default: None]
         type: str
 
