@@ -190,8 +190,12 @@ OPTIONS (= is mandatory):
             type: str
           destination:
             default: null
-            description: The destination address, in [!]{IP,HOST,ALIAS,any,(self)}[:port],
-              IP:INTERFACE or NET:INTERFACE format
+            description: The destination address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}
+              format.
+            type: str
+          destination_port:
+            default: null
+            description: The destination port(s), separated by dash in case of range
             type: str
           direction:
             choices:
@@ -264,8 +268,12 @@ OPTIONS (= is mandatory):
             type: str
           source:
             default: null
-            description: The source address, in [!]{IP,HOST,ALIAS,any,(self)}[:port], IP:INTERFACE
-              or NET:INTERFACE format
+            description: The source address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}
+              format.
+            type: str
+          source_port:
+            default: null
+            description: The source port(s), separated by dash in case of range
             type: str
           state:
             choices:
