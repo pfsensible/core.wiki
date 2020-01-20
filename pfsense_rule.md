@@ -1,141 +1,147 @@
 ```
 > PFSENSE_RULE    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_rule.py)
 
-        Manage pfSense rules
+  Manage pfSense rules
 
   * This module is maintained by The Ansible Community
 OPTIONS (= is mandatory):
 
 - ackqueue
-        QOS acknowledge queue
-        [Default: (null)]
-        type: str
+  QOS acknowledge queue
+  [Default: (null)]
+  type: str
 
 - action
-        The action of the rule
-        (Choices: pass, block, reject)[Default: pass]
-        type: str
+  The action of the rule
+  (Choices: pass, block, reject)[Default: pass]
+  type: str
 
 - after
-        Rule to go after, or "top"
-        [Default: (null)]
-        type: str
+  Rule to go after, or `top'
+  [Default: (null)]
+  type: str
 
 - before
-        Rule to go before, or "bottom"
-        [Default: (null)]
-        type: str
+  Rule to go before, or `bottom'
+  [Default: (null)]
+  type: str
 
 - destination
-        The destination address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE} format.
-        [Default: None]
-        type: str
+  The destination address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE} format.
+  [Default: None]
+  type: str
 
 - destination_port
-        The destination port(s), separated by dash in case of range
-        [Default: None]
-        type: str
+  Destination port or port range specification.
+  This can either be a alias or a port number.
+  An inclusive range can also be specified, using the format `first-last'..
+  [Default: None]
+  type: str
 
 - direction
-        Direction floating rule applies to
-        (Choices: any, in, out)[Default: (null)]
-        type: str
+  Direction floating rule applies to
+  (Choices: any, in, out)[Default: (null)]
+  type: str
 
 - disabled
-        Is the rule disabled
-        [Default: False]
-        type: bool
+  Is the rule disabled
+  [Default: False]
+  type: bool
 
 - floating
-        Is the rule floating
-        [Default: (null)]
-        type: bool
+  Is the rule floating
+  [Default: (null)]
+  type: bool
 
 - gateway
-        Leave as 'default' to use the system routing table or choose a gateway to utilize policy based routing.
-        [Default: default]
-        type: str
+  Leave as `default' to use the system routing table or choose a gateway to utilize policy based routing.
+  [Default: default]
+  type: str
 
 - icmptype
-        One or more of these ICMP subtypes may be specified, separated by comma, or any for all of them. The types must match ip protocol. althost, dataconv, echorep, echoreq, fqdnrep,
-        fqdnreq, groupqry, grouprep, groupterm, inforep, inforeq, ipv6-here, ipv6-where, listendone, listenrep, listqry, maskrep, maskreq, mobredir, mobregrep, mobregreq, mtrace,
-        mtraceresp, neighbradv, neighbrsol, niqry, nirep, paramprob, photuris, redir, routeradv, routersol, routrrenum, skip, squench, timerep, timereq, timex, toobig, trace, unreach,
-        wrurep, wrureq
-        [Default: any]
-        type: str
+  One or more of these ICMP subtypes may be specified, separated by comma, or `any' for all of them.
+  The types must match ip protocol.
+  althost, dataconv, echorep, echoreq, fqdnrep, fqdnreq, groupqry, grouprep, groupterm, inforep, inforeq, ipv6-here,
+  ipv6-where, listendone, listenrep, listqry, maskrep, maskreq, mobredir, mobregrep, mobregreq, mtrace, mtraceresp,
+  neighbradv, neighbrsol, niqry, nirep, paramprob, photuris, redir, routeradv, routersol, routrrenum, skip, squench,
+  timerep, timereq, timex, toobig, trace, unreach, wrurep, wrureq
+  [Default: any]
+  type: str
 
 - in_queue
-        Limiter queue for traffic coming into the chosen interface
-        [Default: (null)]
-        type: str
+  Limiter queue for traffic coming into the chosen interface
+  [Default: (null)]
+  type: str
 
 = interface
-        The interface for the rule
+  The interface for the rule
 
-        type: str
+  type: str
 
 - ipprotocol
-        The IP protocol
-        (Choices: inet, inet46, inet6)[Default: inet]
-        type: str
+  The IP protocol
+  (Choices: inet, inet46, inet6)[Default: inet]
+  type: str
 
 - log
-        Log packets matched by rule
-        [Default: (null)]
-        type: bool
+  Log packets matched by rule
+  [Default: (null)]
+  type: bool
 
 = name
-        The name the rule
-        [Default: None]
-        type: str
+  The name the rule
+  [Default: None]
+  type: str
 
 - out_queue
-        Limiter queue for traffic leaving the chosen interface
-        [Default: (null)]
-        type: str
+  Limiter queue for traffic leaving the chosen interface
+  [Default: (null)]
+  type: str
 
 - protocol
-        The protocol
-        (Choices: any, tcp, udp, tcp/udp, icmp, igmp)[Default: any]
-        type: str
+  The protocol
+  (Choices: any, tcp, udp, tcp/udp, icmp, igmp)[Default: any]
+  type: str
 
 - queue
-        QOS default queue
-        [Default: (null)]
-        type: str
+  QOS default queue
+  [Default: (null)]
+  type: str
 
 - source
-        The source address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE} format.
-        [Default: None]
-        type: str
+  The source address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE} format.
+  [Default: None]
+  type: str
 
 - source_port
-        The source port(s), separated by dash in case of range
-        [Default: None]
-        type: str
+  Source port or port range specification.
+  This can either be a alias or a port number.
+  An inclusive range can also be specified, using the format `first-last'..
+  [Default: None]
+  type: str
 
 - state
-        State in which to leave the rule
-        (Choices: present, absent)[Default: present]
-        type: str
+  State in which to leave the rule
+  (Choices: present, absent)[Default: present]
+  type: str
 
 - statetype
-        State type
-        (Choices: keep state, sloppy state, synproxy state, none)[Default: keep state]
-        type: str
+  State type
+  (Choices: keep state, sloppy state, synproxy state, none)[Default: keep state]
+  type: str
 
 - tracker
-        Rule tracking ID. Defaults to timestamp of rule creation.
-        [Default: (null)]
-        type: int
+  Rule tracking ID. Defaults to timestamp of rule creation.
+  [Default: (null)]
+  type: int
 
 
 AUTHOR: Orion Poplawski (@opoplawski), Frederic Bor (@f-bor)
-        METADATA:
-          status:
-          - preview
-          supported_by: community
-        
+  METADATA:
+    status:
+    - preview
+    supported_by: community
+  
 
 EXAMPLES:
 
