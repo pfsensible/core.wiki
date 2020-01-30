@@ -100,7 +100,7 @@ OPTIONS (= is mandatory):
 
 - protocol
   The protocol
-  (Choices: any, tcp, udp, tcp/udp, icmp, igmp)[Default: any]
+  (Choices: any, tcp, udp, tcp/udp, icmp, igmp, ospf)[Default: any]
   type: str
 
 - queue
@@ -153,7 +153,8 @@ EXAMPLES:
     ipprotocol: inet
     protocol: udp
     source: dns_int
-    destination: any:53
+    destination: any
+    destination_port: 53
     after: 'Allow proxies out'
     state: present
 - name: "Allow inbound port range"
@@ -164,7 +165,8 @@ EXAMPLES:
     ipprotocol: inet
     protocol: tcp
     source: any
-    destination: NET:lan:4000-5000
+    destination: NET:lan
+    destination_port: 4000-5000
     after: 'Allow Internal DNS traffic out'
     state: present
 
