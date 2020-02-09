@@ -353,6 +353,11 @@ OPTIONS (= is mandatory):
   
   type: list
 
+- order_rules
+  rules will be generated following the playbook order
+  [Default: False]
+  type: bool
+
 - purge_aliases
   delete all the aliases that are not defined into aggregated_aliases
   [Default: False]
