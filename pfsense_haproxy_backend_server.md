@@ -97,8 +97,7 @@ OPTIONS (= is mandatory):
   type: str
 
 - weight
-  A weight between 0 and 256, this setting can be used when multiple servers on different hardware need to be balanced with a different part the traffic. A server with weight 0 wont
-  get new traffic. Default if empty: 1
+  A weight between 0 and 256, this setting can be used when multiple servers on different hardware need to be balanced with a different part the traffic. A server with weight 0 wont get new traffic. Default if empty: 1
   [Default: (null)]
   type: int
 
