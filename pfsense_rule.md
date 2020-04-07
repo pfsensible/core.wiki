@@ -13,7 +13,7 @@ OPTIONS (= is mandatory):
 
 - action
   The action of the rule
-  (Choices: pass, block, reject)[Default: pass]
+  (Choices: pass, block, match, reject)[Default: pass]
   type: str
 
 - after
@@ -100,11 +100,16 @@ OPTIONS (= is mandatory):
 
 - protocol
   The protocol
-  (Choices: any, tcp, udp, tcp/udp, icmp, igmp, ospf)[Default: any]
+  (Choices: any, tcp, udp, tcp/udp, icmp, igmp, ospf, esp, ah, gre, pim, sctp, pfsync, carp)[Default: any]
   type: str
 
 - queue
   QOS default queue
+  [Default: (null)]
+  type: str
+
+- sched
+  Schedule day/time when the rule must be active
   [Default: (null)]
   type: str
 
