@@ -192,6 +192,7 @@ OPTIONS (= is mandatory):
       choices:
       - pass
       - block
+      - match
       - reject
       default: pass
       description: The action of the rule
@@ -282,11 +283,22 @@ OPTIONS (= is mandatory):
       - icmp
       - igmp
       - ospf
+      - esp
+      - ah
+      - gre
+      - pim
+      - sctp
+      - pfsync
+      - carp
       default: any
       description: The protocol
       type: str
     queue:
       description: QOS default queue
+      type: str
+    sched:
+      description: Schedule day/time when the rule must be active
+      required: false
       type: str
     source:
       default: null
@@ -352,6 +364,11 @@ OPTIONS (= is mandatory):
       type: int
   
   type: list
+
+- interface_filter
+  only apply rules and rules separators on those interfaces (separated by space)
+  [Default: (null)]
+  type: str
 
 - order_rules
   rules will be generated following the playbook order
