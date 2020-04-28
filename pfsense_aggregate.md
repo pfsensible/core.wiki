@@ -142,6 +142,221 @@ OPTIONS (= is mandatory):
   
   type: list
 
+- aggregated_nat_outbounds
+  Dict of nat_outbound rules to apply on the target
+  [Default: (null)]
+  suboptions:
+    address:
+      default: null
+      description: The translated to address, in {ALIAS,NETWORK}[:port] format. Leave
+        address part empty to use interface address.
+      required: false
+      type: str
+    after:
+      description: Rule to go after, or "top"
+      type: str
+    before:
+      description: Rule to go before, or "bottom"
+      type: str
+    descr:
+      default: null
+      description: The name of the nat rule
+      required: true
+      type: str
+    destination:
+      default: null
+      description: The matching destination address, in {any,ALIAS,NETWORK}[:port] format.
+      required: false
+      type: str
+    disabled:
+      default: false
+      description: Is the rule disabled
+      type: bool
+    interface:
+      description: The interface for the rule
+      required: false
+      type: str
+    invert:
+      default: false
+      description: Invert the sense of the destination match.
+      type: bool
+    ipprotocol:
+      choices:
+      - inet
+      - inet46
+      - inet6
+      default: inet46
+      description: The Internet Protocol version this rule applies to.
+      type: str
+    nonat:
+      default: false
+      description: This option will disable NAT for traffic matching this rule and stop
+        processing Outbound NAT rules
+      type: bool
+    nosync:
+      default: false
+      description: 'Prevents the rule on Master from automatically syncing to other
+        CARP members. This does NOT prevent the rule from being overwritten on Slave.
+  
+        '
+      type: bool
+    poolopts:
+      choices:
+      - ''
+      - round-robin
+      - round-robin sticky-address
+      - random
+      - random sticky-address
+      - source-hash
+      - bitmask
+      default: ''
+      description: When an address pool is used, there are several options available
+        that control how NAT translations happen on the pool.
+      type: str
+    protocol:
+      choices:
+      - any
+      - tcp
+      - udp
+      - tcp/udp
+      - icmp
+      - esp
+      - ah
+      - gre
+      - ipv6
+      - igmp
+      - carp
+      - pfsync
+      default: any
+      description: Which protocol this rule should match.
+      type: str
+    source:
+      default: null
+      description: The matching source address, in {any,(self),ALIAS,NETWORK}[:port]
+        format.
+      required: false
+      type: str
+    source_hash_key:
+      default: ''
+      description: 'The key that is fed to the hashing algorithm in hex format, preceeded
+        by "0x", or any string. A non-hex string is hashed using md5 to a hexadecimal
+        key. Defaults to a randomly generated value.
+  
+        '
+      required: false
+      type: str
+    state:
+      choices:
+      - present
+      - absent
+      default: present
+      description: State in which to leave the rule
+      type: str
+    staticnatport:
+      default: false
+      description: Do not randomize source port
+      type: bool
+  
+  type: list
+
+- aggregated_nat_port_forwards
+  Dict of nat_port_forward rules to apply on the target
+  [Default: (null)]
+  suboptions:
+    after:
+      description: Rule to go after, or "top"
+      type: str
+    associated_rule:
+      choices:
+      - associated
+      - unassociated
+      - pass
+      - none
+      default: associated
+      description: 'Choose one of Add an associated filter rule gets updated when the
+        port forward is updated, or Add an unassociated filter rule, or pass which passes
+        all traffic that matches the entry without having a firewall rule at all.
+  
+        '
+      type: str
+    before:
+      description: Rule to go before, or "bottom"
+      type: str
+    descr:
+      default: null
+      description: The name of the nat rule
+      required: true
+      type: str
+    destination:
+      default: null
+      description: The destination address, in [!]{IP,HOST,ALIAS,any,IP:INTERFACE,NET:INTERFACE}[:port]
+        format.
+      type: str
+    disabled:
+      default: false
+      description: Is the rule disabled
+      type: bool
+    interface:
+      description: The interface for the rule
+      required: false
+      type: str
+    natreflection:
+      choices:
+      - system-default
+      - enable
+      - purenat
+      - disable
+      default: system-default
+      description: Allows NAT reflection to be enabled or disabled on a per-port forward
+        basis.
+      type: str
+    nordr:
+      default: false
+      description: Disable redirection for traffic matching this rule
+      type: bool
+    nosync:
+      default: false
+      description: 'Prevents the rule on Master from automatically syncing to other
+        CARP members. This does NOT prevent the rule from being overwritten on Slave.
+  
+        '
+      type: bool
+    protocol:
+      choices:
+      - tcp
+      - udp
+      - tcp/udp
+      - icmp
+      - esp
+      - ah
+      - gre
+      - ipv6
+      - igmp
+      - pim
+      - ospf
+      default: tcp
+      description: Which protocol this rule should match.
+      type: str
+    source:
+      default: null
+      description: The source address, in [!]{IP,HOST,ALIAS,any,IP:INTERFACE,NET:INTERFACE}[:port]
+        format.
+      type: str
+    state:
+      choices:
+      - present
+      - absent
+      default: present
+      description: State in which to leave the rule
+      type: str
+    target:
+      default: null
+      description: The translated to address, in {ALIAS,IP}[:port] format.
+      required: false
+      type: str
+  
+  type: list
+
 - aggregated_rule_separators
   Dict of rule separators to apply on the target
   [Default: (null)]
@@ -296,6 +511,11 @@ OPTIONS (= is mandatory):
     queue:
       description: QOS default queue
       type: str
+    quick:
+      default: false
+      description: Set this option to apply this action to traffic that matches this
+        rule immediately
+      type: bool
     sched:
       description: Schedule day/time when the rule must be active
       required: false
@@ -382,6 +602,16 @@ OPTIONS (= is mandatory):
 
 - purge_interfaces
   delete all the interfaces that are not defined into aggregated_interfaces
+  [Default: False]
+  type: bool
+
+- purge_nat_outbounds
+  delete all the nat_outbound rules that are not defined into aggregated_nat_outbounds
+  [Default: False]
+  type: bool
+
+- purge_nat_port_forwards
+  delete all the nat_port_forward rules that are not defined into aggregated_nat_port_forwards
   [Default: False]
   type: bool
 
