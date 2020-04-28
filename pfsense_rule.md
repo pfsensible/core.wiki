@@ -108,6 +108,11 @@ OPTIONS (= is mandatory):
   [Default: (null)]
   type: str
 
+- quick
+  Set this option to apply this action to traffic that matches this rule immediately
+  [Default: False]
+  type: bool
+
 - sched
   Schedule day/time when the rule must be active
   [Default: (null)]
