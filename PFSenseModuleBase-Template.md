@@ -1,4 +1,4 @@
-= Template =
+# Template
 ```
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
@@ -87,8 +87,8 @@ if __name__ == '__main__':
     main()
 ```
 
-## Instance variables
-### Generally Used or set
+# Instance variables
+## Generally Used or set
 * modules: AnsibleModule - ansible module
 * name: string - ansible module name
 * params: dict - ansible input parameters
@@ -97,14 +97,14 @@ if __name__ == '__main__':
 * obj: dict - target pfsense config parameters
 * target_elt: Element - xml object holding target pfsense parameters, generally set by _find_target() for existing items or _create_target() for new items
 * root_elt: Element - xml parent of target_elt
-### Internal implementation
+## Internal implementation
 These are generally only deal with internally:
 * change_descr: string - Text reported in config.xml revision description
 * result: dict - ansible module return values.  Some modules return:
   * 'commands': a pseudo command record of the changes made
 * diff: dict - ansible diff mode structure returned as part of result
 
-= Module flow =
+# Module flow
 * run():
   * _validate_params() - Mandatory
   * _params_to_obj() - Mandatory
