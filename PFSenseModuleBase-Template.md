@@ -116,10 +116,12 @@ These are generally only deal with internally:
     * _copy_and_add_target() - Basic implementation but likely need to override
     * _log_create() - Internal
       * _get_obj_name() - Mandatory
+      * _log_fields() - Mandatory
   * else: (existing element -> update)
     * _copy_and_update_target() - Basic implementation but likely need to override
     * _log_update(before) - 
       * _get_obj_name() - Mandatory
+      * _log_fields() - Manadatory
 * For state == absent:
   * _remove() - Internal
     * _pre_remove_target_elt() - Basic implementation - sets diff['before'] - often overridden
