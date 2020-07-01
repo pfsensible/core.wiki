@@ -26,11 +26,12 @@ OPTIONS (= is mandatory):
   A list of privileges to assign.
   Allowed values include page-all, user-shell-access.
   [Default: (null)]
+  elements: str
   type: list
 
 - scope
-  Scope of the group ('system' is 'Local')
-  (Choices: system, remote)[Default: system]
+  Scope of the group
+  (Choices: local, remote, system)[Default: local]
   type: str
 
 = state
