@@ -86,9 +86,9 @@ OPTIONS (= is mandatory):
   (Choices: one, subtree)[Default: (null)]
   type: str
 
-= state
+- state
   State in which to leave the authentication server
-  (Choices: present, absent)
+  (Choices: present, absent)[Default: present]
   type: str
 
 - timeout
