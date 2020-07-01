@@ -1,66 +1,67 @@
-# pfsense_user
 ```
 > PFSENSE_USER    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_user.py)
 
-        Manage pfSense users
+  Manage pfSense users
 
   * This module is maintained by The Ansible Community
 OPTIONS (= is mandatory):
 
 - authorizedkeys
-        Contents of ~/.ssh/authorized_keys.  Can be base64 encoded.
-        [Default: (null)]
-        type: str
+  Contents of ~/.ssh/authorized_keys.  Can be base64 encoded.
+  [Default: (null)]
+  type: str
 
 - descr
-        Description of the user
-        [Default: (null)]
-        type: str
+  Description of the user
+  [Default: (null)]
+  type: str
 
-- groupname
-        Group of the user.
-        [Default: (null)]
-        type: str
+- groups
+  Groups of the user.
+  [Default: (null)]
+  elements: str
+  type: list
 
 = name
-        The name of the user
+  The name of the user
 
-        type: str
+  type: str
 
 - password
-        bcrypt encrypted password of the user.
-        [Default: (null)]
-        type: str
+  bcrypt encrypted password of the user.
+  [Default: (null)]
+  type: str
 
 - priv
-        A list of privileges to assign.
-        Allowed values include page-all, user-shell-access.
-        [Default: (null)]
-        type: list
+  A list of privileges to assign.
+  Allowed values include page-all, user-shell-access.
+  [Default: (null)]
+  elements: str
+  type: list
 
 - scope
-        Scope of the user ('user' is a normal user)
-        (Choices: user, system)[Default: user]
-        type: str
+  Scope of the user ('user' is a normal user)
+  (Choices: user, system)[Default: user]
+  type: str
 
 - state
-        State in which to leave the user
-        (Choices: present, absent)[Default: present]
-        type: str
+  State in which to leave the user
+  (Choices: present, absent)[Default: present]
+  type: str
 
 - uid
-        UID of the user.
-        Will use next available UID if not specified.
-        [Default: (null)]
-        type: str
+  UID of the user.
+  Will use next available UID if not specified.
+  [Default: (null)]
+  type: str
 
 
 AUTHOR: Orion Poplawski (@opoplawski)
-        METADATA:
-          status:
-          - preview
-          supported_by: community
-        
+  METADATA:
+    status:
+    - preview
+    supported_by: community
+  
 
 EXAMPLES:
 
@@ -69,7 +70,7 @@ EXAMPLES:
     name: operator
     descr: Operator
     scope: user
-    groupname: Operators
+    groups: [ 'Operators' ]
     priv: [ 'page-all', 'user-shell-access' ]
 
 - name: Remove user
