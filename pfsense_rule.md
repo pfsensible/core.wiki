@@ -140,6 +140,11 @@ OPTIONS (= is mandatory):
   (Choices: keep state, sloppy state, synproxy state, none)[Default: keep state]
   type: str
 
+- tcpflags_any
+  Allow TCP packets with any flags set.
+  [Default: (null)]
+  type: bool
+
 - tracker
   Rule tracking ID. Defaults to timestamp of rule creation.
   [Default: (null)]
