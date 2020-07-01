@@ -1,39 +1,38 @@
-# pfsense_ca
 ```
 > PFSENSE_CA    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_ca.py)
 
-        Manage pfSense Certificate Authorities
+  Manage pfSense Certificate Authorities
 
   * This module is maintained by The Ansible Community
 OPTIONS (= is mandatory):
 
-= certificate
-        The certificate for the Certificate Authority.  This can be in PEM form or Base64 encoded PEM as a single string (which is how pfSense stores it).
-
-        type: str
+- certificate
+  The certificate for the Certificate Authority.  This can be in PEM form or Base64 encoded PEM as a single string (which is how pfSense stores it).
+  [Default: (null)]
+  type: str
 
 - crl
-        The Certificate Revocation List for the Certificate Authority.  This can be in PEM form or Base64 encoded PEM as a single string (which is how pfSense stores it).
-        [Default: (null)]
-        type: str
+  The Certificate Revocation List for the Certificate Authority.  This can be in PEM form or Base64 encoded PEM as a single string (which is how pfSense stores it).
+  [Default: (null)]
+  type: str
 
 = name
-        The name of the Certificate Authority
+  The name of the Certificate Authority
 
-        type: str
+  type: str
 
-= state
-        State in which to leave the Certificate Authority
-        (Choices: present, absent)
-        type: str
+- state
+  State in which to leave the Certificate Authority
+  (Choices: present, absent)[Default: present]
+  type: str
 
 
 AUTHOR: Orion Poplawski (@opoplawski)
-        METADATA:
-          status:
-          - preview
-          supported_by: community
-        
+  METADATA:
+    status:
+    - preview
+    supported_by: community
+  
 
 EXAMPLES:
 
