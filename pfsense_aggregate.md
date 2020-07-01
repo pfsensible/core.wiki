@@ -548,9 +548,44 @@ OPTIONS (= is mandatory):
       default: keep state
       description: State type
       type: str
+    tcpflags_any:
+      description: Allow TCP packets with any flags set.
+      type: bool
     tracker:
       description: Rule tracking ID. Defaults to timestamp of rule creation.
       type: int
+  
+  type: list
+
+- aggregated_vips
+  Dict of vips to apply on the target
+  [Default: (null)]
+  suboptions:
+    address:
+      description: virtual IP
+      required: false
+      type: str
+    descr:
+      description: The description of the virtual IP
+      required: true
+      type: str
+    interface:
+      description: The interface on which to declare the virtual IP.
+      required: false
+      type: str
+    state:
+      choices:
+      - present
+      - absent
+      default: present
+      description: State in which to leave the virtual IP
+      type: str
+    type:
+      choices:
+      - ipalias
+      description: virtual IP type
+      required: false
+      type: str
   
   type: list
 
@@ -625,6 +660,11 @@ OPTIONS (= is mandatory):
   [Default: False]
   type: bool
 
+- purge_vips
+  delete all the vips that are not defined into aggregated_vips
+  [Default: False]
+  type: bool
+
 - purge_vlans
   delete all the vlans that are not defined into aggregated_vlans
   [Default: False]
@@ -693,6 +733,11 @@ result_separators:
     returned: success
     type: list
     sample: ["create rule_separator 'SSH', interface='lan', color='info'", "update rule_separator 'SSH' set color='warning'", "delete rule_separator 'SSH'"]
+result_vips:
+    description: the set of commands that would be pushed to the remote device (if pfSense had a CLI)
+    returned: success
+    type: list
+    sample: ["create vip 'one_vip' on 'mvneta0', type='ipalias', address='172.16.1.1/32'", "delete 'one_vip' on 'mvneta0'"]
 result_vlans:
     description: the set of commands that would be pushed to the remote device (if pfSense had a CLI)
     returned: success
