@@ -77,7 +77,8 @@ OPTIONS (= is mandatory):
   type: str
 
 - source_hash_key
-  The key that is fed to the hashing algorithm in hex format, preceeded by "0x", or any string. A non-hex string is hashed using md5 to a hexadecimal key. Defaults to a randomly generated value.
+  The key that is fed to the hashing algorithm in hex format, preceeded by "0x", or any string. A non-hex string is hashed using md5 to a hexadecimal key. Defaults to a randomly
+  generated value.
   [Default: ]
   type: str
 
