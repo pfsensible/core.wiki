@@ -12,7 +12,8 @@ OPTIONS (= is mandatory):
   type: str
 
 - associated_rule
-  Choose one of Add an associated filter rule gets updated when the port forward is updated, or Add an unassociated filter rule, or pass which passes all traffic that matches the entry without having a firewall rule at all.
+  Choose one of Add an associated filter rule gets updated when the port forward is updated, or Add an unassociated filter rule, or pass which passes all traffic that matches the
+  entry without having a firewall rule at all.
   (Choices: associated, unassociated, pass, none)[Default: associated]
   type: str
 
