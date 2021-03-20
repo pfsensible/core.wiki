@@ -31,6 +31,11 @@ OPTIONS (= is mandatory):
   [Default: (null)]
   type: str
 
+- interface_descr
+  Network port descr to which assign the interface.
+  [Default: (null)]
+  type: str
+
 - ipv4_address
   IPv4 Address.
   [Default: (null)]
