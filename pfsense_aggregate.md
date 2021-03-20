@@ -73,6 +73,9 @@ OPTIONS (= is mandatory):
     interface:
       description: Network port to which assign the interface.
       type: str
+    interface_descr:
+      description: Network port descr to which assign the interface.
+      type: str
     ipv4_address:
       description: IPv4 Address.
       required: false
