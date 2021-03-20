@@ -61,6 +61,11 @@ OPTIONS (= is mandatory):
   [Default: True]
   type: bool
 
+- gw_duplicates
+  Allow multiple phase 1 configurations with the same endpoint
+  [Default: (null)]
+  type: bool
+
 - iketype
   Internet Key Exchange protocol version to be used. Auto uses IKEv2 when initiator, and accepts either IKEv1 or IKEv2 as responder.
   (Choices: ikev1, ikev2, auto)[Default: (null)]
@@ -106,6 +111,11 @@ OPTIONS (= is mandatory):
   (Choices: on, force)[Default: on]
   type: str
 
+- nattport
+  UDP port for NAT-T on the remote gateway.
+  [Default: (null)]
+  type: int
+
 - peerid_data
   Remote identifier value.
   [Default: (null)]
@@ -125,6 +135,21 @@ OPTIONS (= is mandatory):
   IP family
   (Choices: inet, inet6, both)[Default: inet]
   type: str
+
+- rand_time
+  A random value up to this amount will be subtracted from Rekey Time/Reauth Time to avoid simultaneous renegotiation.
+  [Default: (null)]
+  type: int
+
+- reauth_time
+  Time, in seconds, before an IKE SA is torn down and recreated from scratch, including authentication.
+  [Default: (null)]
+  type: int
+
+- rekey_time
+  Time, in seconds, before an IKE SA establishes new keys.
+  [Default: (null)]
+  type: int
 
 - remote_gateway
   Public IP address or host name of the remote gateway.
