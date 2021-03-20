@@ -345,6 +345,10 @@ OPTIONS (= is mandatory):
       default: true
       description: Enable dead peer detection
       type: bool
+    gw_duplicates:
+      description: Allow multiple phase 1 configurations with the same endpoint
+      required: false
+      type: bool
     iketype:
       choices:
       - ikev1
@@ -407,6 +411,10 @@ OPTIONS (= is mandatory):
         of ESP in UDP packets) if needed, which can help with clients that are behind
         restrictive firewalls.
       type: str
+    nattport:
+      description: UDP port for NAT-T on the remote gateway.
+      required: false
+      type: int
     peerid_data:
       description: Remote identifier value.
       required: false
@@ -435,6 +443,20 @@ OPTIONS (= is mandatory):
       default: inet
       description: IP family
       type: str
+    rand_time:
+      description: A random value up to this amount will be subtracted from Rekey Time/Reauth
+        Time to avoid simultaneous renegotiation.
+      required: false
+      type: int
+    reauth_time:
+      description: Time, in seconds, before an IKE SA is torn down and recreated from
+        scratch, including authentication.
+      required: false
+      type: int
+    rekey_time:
+      description: Time, in seconds, before an IKE SA establishes new keys.
+      required: false
+      type: int
     remote_gateway:
       description: Public IP address or host name of the remote gateway.
       required: false
