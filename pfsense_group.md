@@ -1,51 +1,53 @@
+# pfsensible.core.pfsense_group
 ```
-> PFSENSE_GROUP    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_group.py)
 
-  Manage pfSense groups
+        Manage pfSense groups
 
-  * This module is maintained by The Ansible Community
+ADDED IN: version 0.1.0 of pfsensible.core
+
 OPTIONS (= is mandatory):
 
 - descr
-  Description of the group
-  [Default: (null)]
-  type: str
+        Description of the group
+        default: null
+        type: str
 
 - gid
-  GID of the group.
-  Will use next available GID if not specified.
-  [Default: (null)]
-  type: str
+        GID of the group.
+        Will use next available GID if not specified.
+        default: null
+        type: str
 
 = name
-  The name of the group
-
-  type: str
+        The name of the group
+        type: str
 
 - priv
-  A list of privileges to assign.
-  Allowed values include page-all, user-shell-access.
-  [Default: (null)]
-  elements: str
-  type: list
+        A list of privileges to assign.
+        Allowed values include page-all, user-shell-access.
+        default: null
+        elements: str
+        type: list
 
 - scope
-  Scope of the group
-  (Choices: local, remote, system)[Default: local]
-  type: str
+        Scope of the group
+        choices: [local, remote, system]
+        default: local
+        type: str
 
 = state
-  State in which to leave the group
-  (Choices: present, absent)
-  type: str
+        State in which to leave the group
+        choices: [present, absent]
+        type: str
 
 
 AUTHOR: Orion Poplawski (@opoplawski)
-  METADATA:
-    status:
-    - preview
-    supported_by: community
-  
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
 
 EXAMPLES:
 
@@ -62,6 +64,4 @@ EXAMPLES:
     name: Domain Admins
     state: absent
 
-
-RETURN VALUES:
 ```

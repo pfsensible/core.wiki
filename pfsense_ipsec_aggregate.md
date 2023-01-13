@@ -1,517 +1,487 @@
+# pfsensible.core.pfsense_ipsec_aggregate
 ```
-> PFSENSE_IPSEC_AGGREGATE    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_ipsec_aggregate.py)
 
-  Manage multiple pfSense ipsec tunnels, phases 1, phases 2 and proposals
+        Manage multiple pfSense IPsec tunnels, phases 1, phases 2 and
+        proposals
 
-  * This module is maintained by The Ansible Community
+ADDED IN: version 0.1.0 of pfsensible.core
+
 OPTIONS (= is mandatory):
 
 - aggregated_ipsec_p2s
-  Dict of ipsec tunnels phase 2 options to apply on the target
-  [Default: (null)]
-  suboptions:
-    aes:
-      description: Set this option to enable AES encryption.
-      required: false
-      type: bool
-    aes128gcm:
-      description: Set this option to enable AES128-GCM encryption.
-      required: false
-      type: bool
-    aes128gcm_len:
-      choices:
-      - auto
-      - '64'
-      - '96'
-      - '128'
-      description: AES128-GCM encryption key length
-      required: false
-      type: str
-    aes192gcm:
-      description: Set this option to enable AES192-GCM encryption.
-      required: false
-      type: bool
-    aes192gcm_len:
-      choices:
-      - auto
-      - '64'
-      - '96'
-      - '128'
-      description: AES192-GCM encryption key length
-      required: false
-      type: str
-    aes256gcm:
-      description: Set this option to enable AES256-GCM encryption.
-      required: false
-      type: bool
-    aes256gcm_len:
-      choices:
-      - auto
-      - '64'
-      - '96'
-      - '128'
-      description: AES256-GCM encryption key length
-      required: false
-      type: str
-    aes_len:
-      choices:
-      - auto
-      - '128'
-      - '192'
-      - '256'
-      description: AES encryption key length
-      required: false
-      type: str
-    aesxcbc:
-      description: Set this option to enable AES-XCBC hashing.
-      required: false
-      type: bool
-    apply:
-      default: true
-      description: Apply VPN configuration on target pfSense
-      type: bool
-    blowfish:
-      description: Set this option to enable Blowfish encryption.
-      required: false
-      type: bool
-    blowfish_len:
-      choices:
-      - auto
-      - '128'
-      - '192'
-      - '256'
-      description: AES encryption key length
-      required: false
-      type: str
-    cast128:
-      description: Set this option to enable CAST128 encryption.
-      required: false
-      type: bool
-    des:
-      description: Set this option to enable 3DES encryption.
-      required: false
-      type: bool
-    descr:
-      description: The description of the ipsec tunnel phase2
-      required: true
-      type: str
-    disabled:
-      description: Set this option to disable this phase2 without removing it from the
-        list.
-      required: false
-      type: bool
-    lifetime:
-      default: 3600
-      description: Specifies how often the connection must be rekeyed, in seconds
-      type: int
-    local:
-      description: Local network component of this IPsec security association.
-      required: false
-      type: str
-    md5:
-      description: Set this option to enable MD5 hashing.
-      required: false
-      type: bool
-    mode:
-      choices:
-      - tunnel
-      - tunnel6
-      - transport
-      - vti
-      description: Method for managing ipsec traffic
-      required: false
-      type: str
-    nat:
-      description: If NAT/BINAT is required on the local network specify the address
-        to be translated
-      required: false
-      type: str
-    p1_descr:
-      description: The description of the ipsec tunnel
-      required: true
-      type: str
-    pfsgroup:
-      choices:
-      - '0'
-      - '1'
-      - '2'
-      - '5'
-      - '14'
-      - '15'
-      - '16'
-      - '17'
-      - '18'
-      - '19'
-      - '20'
-      - '21'
-      - '22'
-      - '23'
-      - '24'
-      - '28'
-      - '29'
-      - '30'
-      default: '14'
-      description: PFS key group, 0 for off. DH groups 1, 2, 22, 23, and 24 provide
-        weak security and should be avoided.
-      type: str
-    pinghost:
-      description: Automatically ping host
-      required: false
-      type: str
-    protocol:
-      choices:
-      - esp
-      - ah
-      default: esp
-      description: Encapsulating Security Payload (ESP) is encryption, Authentication
-        Header (AH) is authentication only.
-      type: str
-    remote:
-      description: Remote network component of this IPsec security association.
-      required: false
-      type: str
-    sha1:
-      description: Set this option to enable SHA1 hashing.
-      required: false
-      type: bool
-    sha256:
-      description: Set this option to enable SHA256 hashing.
-      required: false
-      type: bool
-    sha384:
-      description: Set this option to enable SHA384 hashing.
-      required: false
-      type: bool
-    sha512:
-      description: Set this option to enable SHA512 hashing.
-      required: false
-      type: bool
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the ipsec tunnel phase2
-      type: str
-  
-  type: list
+        Dict of IPsec tunnels phase 2 options to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - aes
+            Set this option to enable AES encryption.
+            default: null
+            type: bool
+
+        - aes128gcm
+            Set this option to enable AES128-GCM encryption.
+            default: null
+            type: bool
+
+        - aes128gcm_len
+            AES128-GCM encryption key length
+            choices: [auto, '64', '96', '128']
+            default: null
+            type: str
+
+        - aes192gcm
+            Set this option to enable AES192-GCM encryption.
+            default: null
+            type: bool
+
+        - aes192gcm_len
+            AES192-GCM encryption key length
+            choices: [auto, '64', '96', '128']
+            default: null
+            type: str
+
+        - aes256gcm
+            Set this option to enable AES256-GCM encryption.
+            default: null
+            type: bool
+
+        - aes256gcm_len
+            AES256-GCM encryption key length
+            choices: [auto, '64', '96', '128']
+            default: null
+            type: str
+
+        - aes_len
+            AES encryption key length
+            choices: [auto, '128', '192', '256']
+            default: null
+            type: str
+
+        - aesxcbc
+            Set this option to enable AES-XCBC hashing.
+            default: null
+            type: bool
+
+        - apply
+            Apply VPN configuration on target pfSense
+            default: true
+            type: bool
+
+        - blowfish
+            Set this option to enable Blowfish encryption.
+            default: null
+            type: bool
+
+        - blowfish_len
+            AES encryption key length
+            choices: [auto, '128', '192', '256']
+            default: null
+            type: str
+
+        - cast128
+            Set this option to enable CAST128 encryption.
+            default: null
+            type: bool
+
+        - des
+            Set this option to enable 3DES encryption.
+            default: null
+            type: bool
+
+        = descr
+            The description of the IPsec tunnel phase2
+            type: str
+
+        - disabled
+            Set this option to disable this phase2 without removing it
+            from the list.
+            default: false
+            type: bool
+
+        - lifetime
+            Specifies how often the connection must be rekeyed, in
+            seconds
+            default: 3600
+            type: int
+
+        - local
+            Local network component of this IPsec security
+            association.
+            default: null
+            type: str
+
+        - md5
+            Set this option to enable MD5 hashing.
+            default: null
+            type: bool
+
+        - mode
+            Method for managing IPsec traffic
+            choices: [tunnel, tunnel6, transport, vti]
+            default: null
+            type: str
+
+        - nat
+            If NAT/BINAT is required on the local network specify the
+            address to be translated
+            default: null
+            type: str
+
+        = p1_descr
+            The description of the IPsec tunnel
+            type: str
+
+        - pfsgroup
+            PFS key group, 0 for off. DH groups 1, 2, 22, 23, and 24
+            provide weak security and should be avoided.
+            choices: ['0', '1', '2', '5', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24',
+              '28', '29', '30']
+            default: '14'
+            type: str
+
+        - pinghost
+            Automatically ping host
+            default: null
+            type: str
+
+        - protocol
+            Encapsulating Security Payload (ESP) is encryption,
+            Authentication Header (AH) is authentication only.
+            choices: [esp, ah]
+            default: esp
+            type: str
+
+        - remote
+            Remote network component of this IPsec security
+            association.
+            default: null
+            type: str
+
+        - sha1
+            Set this option to enable SHA1 hashing.
+            default: null
+            type: bool
+
+        - sha256
+            Set this option to enable SHA256 hashing.
+            default: null
+            type: bool
+
+        - sha384
+            Set this option to enable SHA384 hashing.
+            default: null
+            type: bool
+
+        - sha512
+            Set this option to enable SHA512 hashing.
+            default: null
+            type: bool
+
+        - state
+            State in which to leave the IPsec tunnel phase2
+            choices: [present, absent]
+            default: present
+            type: str
 
 - aggregated_ipsec_proposals
-  Dict of ipsec proposals to apply on the target
-  [Default: (null)]
-  suboptions:
-    apply:
-      default: true
-      description: Apply VPN configuration on target pfSense
-      type: bool
-    descr:
-      default: null
-      description: The description of the ipsec tunnel on which to create/delete the
-        proposal.
-      type: str
-    dhgroup:
-      choices:
-      - 1
-      - 2
-      - 5
-      - 14
-      - 15
-      - 16
-      - 17
-      - 18
-      - 19
-      - 20
-      - 21
-      - 22
-      - 23
-      - 24
-      - 28
-      - 29
-      - 30
-      description: DH group. DH groups 1, 2, 22, 23, and 24 provide weak security and
-        should be avoided.
-      required: true
-      type: int
-    encryption:
-      choices:
-      - aes
-      - aes128gcm
-      - aes192gcm
-      - aes256gcm
-      - blowfish
-      - 3des
-      - cast128
-      description: Encryption algorithm. aes128gcm, aes192gcm and aes256gcm can only
-        be used with IKEv2 tunnels. Blowfish, 3DES and CAST128 provide weak security
-        and should be avoided.
-      required: true
-      type: str
-    hash:
-      choices:
-      - md5
-      - sha1
-      - sha256
-      - sha384
-      - sha512
-      - aesxcbc
-      description: Hash algorithm. MD5 and SHA1 provide weak security and should be
-        avoided.
-      required: true
-      type: str
-    key_length:
-      choices:
-      - 64
-      - 96
-      - 128
-      - 192
-      - 256
-      description: Encryption key length
-      required: false
-      type: int
-    prf:
-      choices:
-      - md5
-      - sha1
-      - sha256
-      - sha384
-      - sha512
-      - aesxcbc
-      description: PRF algorithm. Manual PRF selection is not required, but can be useful
-        in combination with AEAD Encryption Algorithms such as AES-GCM
-      required: false
-      type: str
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the ipsec proposal.
-      type: str
-  
-  type: list
+        Dict of IPsec proposals to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - apply
+            Apply VPN configuration on target pfSense
+            default: true
+            type: bool
+
+        - descr
+            The description of the IPsec tunnel on which to
+            create/delete the proposal.
+            default: null
+            type: str
+
+        = dhgroup
+            DH group. DH groups 1, 2, 22, 23, and 24 provide weak
+            security and should be avoided.
+            choices: [1, 2, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 28, 29, 30]
+            type: int
+
+        = encryption
+            Encryption algorithm. aes128gcm, aes192gcm and aes256gcm
+            can only be used with IKEv2 tunnels. Blowfish, 3DES and
+            CAST128 provide weak security and should be avoided.
+            choices: [aes, aes128gcm, aes192gcm, aes256gcm, blowfish, 3des, cast128]
+            type: str
+
+        = hash
+            Hash algorithm. MD5 and SHA1 provide weak security and
+            should be avoided.
+            choices: [md5, sha1, sha256, sha384, sha512, aesxcbc]
+            type: str
+
+        - key_length
+            Encryption key length
+            choices: [64, 96, 128, 192, 256]
+            default: null
+            type: int
+
+        - prf
+            PRF algorithm. Manual PRF selection is not required, but
+            can be useful in combination with AEAD Encryption
+            Algorithms such as AES-GCM
+            choices: [md5, sha1, sha256, sha384, sha512, aesxcbc]
+            default: null
+            type: str
+
+        - state
+            State in which to leave the IPsec proposal.
+            choices: [present, absent]
+            default: present
+            type: str
 
 - aggregated_ipsecs
-  Dict of ipsec tunnels and phase 1 options to apply on the target
-  [Default: (null)]
-  suboptions:
-    apply:
-      default: true
-      description: Apply VPN configuration on target pfSense
-      type: bool
-    authentication_method:
-      choices:
-      - pre_shared_key
-      - rsasig
-      description: Authenticatin method. Must match the setting chosen on the remote
-        side.
-      type: str
-    certificate:
-      description: a certificate previously configured
-      required: false
-      type: str
-    certificate_authority:
-      description: a certificate authority previously configured
-      required: false
-      type: str
-    descr:
-      default: null
-      description: The description of the ipsec tunnel
-      required: true
-      type: str
-    disable_reauth:
-      default: false
-      description: (IKEv2 only) Whether rekeying of an IKE_SA should also reauthenticate
-        the peer. In IKEv1, reauthentication is always done.
-      type: bool
-    disable_rekey:
-      description: Disables renegotiation when a connection is about to expire (deprecated
-        with pfSense 2.5.0)
-      required: false
-      type: bool
-    disabled:
-      description: Set this option to disable this phase1 without removing it from the
-        list.
-      required: false
-      type: bool
-    dpd_delay:
-      default: 10
-      description: Delay between requesting peer acknowledgement.
-      type: int
-    dpd_maxfail:
-      default: 5
-      description: Number of consecutive failures allowed before disconnect.
-      type: int
-    enable_dpd:
-      default: true
-      description: Enable dead peer detection
-      type: bool
-    gw_duplicates:
-      description: Allow multiple phase 1 configurations with the same endpoint
-      required: false
-      type: bool
-    iketype:
-      choices:
-      - ikev1
-      - ikev2
-      - auto
-      description: Internet Key Exchange protocol version to be used. Auto uses IKEv2
-        when initiator, and accepts either IKEv1 or IKEv2 as responder.
-      required: false
-      type: str
-    interface:
-      description: Interface for the local endpoint of this phase1 entry.
-      required: false
-      type: str
-    lifetime:
-      default: 28800
-      description: The lifetime defines how often the connection will be rekeyed, in
-        seconds.
-      type: int
-    margintime:
-      description: How long before connection expiry or keying-channel expiry should
-        attempt to negotiate a replacement begin (deprecated with pfSense 2.5.0)
-      required: false
-      type: int
-    mobike:
-      choices:
-      - 'on'
-      - 'off'
-      default: 'off'
-      description: (IKEv2 only) Set this option to control the use of MOBIKE
-      type: str
-    mode:
-      choices:
-      - main
-      - aggressive
-      description: Negotiation mode. Aggressive is more flexible, but less secure. Only
-        for IkeV1 or Auto.
-      type: str
-    myid_data:
-      description: Local identifier value.
-      required: false
-      type: str
-    myid_type:
-      choices:
-      - myaddress
-      - address
-      - fqdn
-      - user_fqdn
-      - asn1dn
-      - keyid tag
-      - dyn_dns
-      default: myaddress
-      description: Local identifier type.
-      type: str
-    nat_traversal:
-      choices:
-      - 'on'
-      - force
-      default: 'on'
-      description: Set this option to enable the use of NAT-T (i.e. the encapsulation
-        of ESP in UDP packets) if needed, which can help with clients that are behind
-        restrictive firewalls.
-      type: str
-    nattport:
-      description: UDP port for NAT-T on the remote gateway.
-      required: false
-      type: int
-    peerid_data:
-      description: Remote identifier value.
-      required: false
-      type: str
-    peerid_type:
-      choices:
-      - any
-      - peeraddress
-      - address
-      - fqdn
-      - user_fqdn
-      - asn1dn
-      - keyid tag
-      default: peeraddress
-      description: Remote identifier type.
-      type: str
-    preshared_key:
-      description: This key must match on both peers.
-      required: false
-      type: str
-    protocol:
-      choices:
-      - inet
-      - inet6
-      - both
-      default: inet
-      description: IP family
-      type: str
-    rand_time:
-      description: A random value up to this amount will be subtracted from Rekey Time/Reauth
-        Time to avoid simultaneous renegotiation.
-      required: false
-      type: int
-    reauth_time:
-      description: Time, in seconds, before an IKE SA is torn down and recreated from
-        scratch, including authentication.
-      required: false
-      type: int
-    rekey_time:
-      description: Time, in seconds, before an IKE SA establishes new keys.
-      required: false
-      type: int
-    remote_gateway:
-      description: Public IP address or host name of the remote gateway.
-      required: false
-      type: str
-    responderonly:
-      default: false
-      description: Enable this option to never initiate this connection from this side,
-        only respond to incoming requests.
-      type: bool
-    splitconn:
-      default: false
-      description: (IKEv2 only) Enable this to split connection entries with multiple
-        phase 2 configurations
-      type: bool
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the ipsec tunnel
-      type: str
-  
-  type: list
+        Dict of IPsec tunnels and phase 1 options to apply on the
+        target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - apply
+            Apply VPN configuration on target pfSense
+            default: true
+            type: bool
+
+        - authentication_method
+            Authenticatin method. Must match the setting chosen on the
+            remote side.
+            choices: [pre_shared_key, rsasig]
+            default: null
+            type: str
+
+        - certificate
+            a certificate previously configured
+            default: null
+            type: str
+
+        - certificate_authority
+            a certificate authority previously configured
+            default: null
+            type: str
+
+        = descr
+            The description of the IPsec tunnel
+            default: null
+            type: str
+
+        - disable_reauth
+            (IKEv2 only) Whether rekeying of an IKE_SA should also
+            reauthenticate the peer. In IKEv1, reauthentication is
+            always done.
+            default: false
+            type: bool
+
+        - disable_rekey
+            Disables renegotiation when a connection is about to
+            expire (deprecated with pfSense 2.5.0)
+            default: null
+            type: bool
+
+        - disabled
+            Set this option to disable this phase1 without removing it
+            from the list.
+            default: null
+            type: bool
+
+        - dpd_delay
+            Delay between requesting peer acknowledgement.
+            default: 10
+            type: int
+
+        - dpd_maxfail
+            Number of consecutive failures allowed before disconnect.
+            default: 5
+            type: int
+
+        - enable_dpd
+            Enable dead peer detection
+            default: true
+            type: bool
+
+        - gw_duplicates
+            Allow multiple phase 1 configurations with the same
+            endpoint
+            default: null
+            type: bool
+
+        - iketype
+            Internet Key Exchange protocol version to be used. Auto
+            uses IKEv2 when initiator, and accepts either IKEv1 or
+            IKEv2 as responder.
+            choices: [ikev1, ikev2, auto]
+            default: null
+            type: str
+
+        - interface
+            Interface for the local endpoint of this phase1 entry.
+            default: null
+            type: str
+
+        - lifetime
+            The lifetime defines how often the connection will be
+            rekeyed, in seconds.
+            default: 28800
+            type: int
+
+        - margintime
+            How long before connection expiry or keying-channel expiry
+            should attempt to negotiate a replacement begin
+            (deprecated with pfSense 2.5.0)
+            default: null
+            type: int
+
+        - mobike
+            (IKEv2 only) Set this option to control the use of MOBIKE
+            choices: ['on', 'off']
+            default: 'off'
+            type: str
+
+        - mode
+            Negotiation mode. Aggressive is more flexible, but less
+            secure. Only for IkeV1 or Auto.
+            choices: [main, aggressive]
+            default: null
+            type: str
+
+        - myid_data
+            Local identifier value.
+            default: null
+            type: str
+
+        - myid_type
+            Local identifier type.
+            choices: [myaddress, address, fqdn, user_fqdn, asn1dn, keyid tag, dyn_dns]
+            default: myaddress
+            type: str
+
+        - nat_traversal
+            Set this option to enable the use of NAT-T (i.e. the
+            encapsulation of ESP in UDP packets) if needed, which can
+            help with clients that are behind restrictive firewalls.
+            choices: ['on', force]
+            default: 'on'
+            type: str
+
+        - nattport
+            UDP port for NAT-T on the remote gateway.
+            default: null
+            type: int
+
+        - peerid_data
+            Remote identifier value.
+            default: null
+            type: str
+
+        - peerid_type
+            Remote identifier type.
+            choices: [any, peeraddress, address, fqdn, user_fqdn, asn1dn, keyid tag]
+            default: peeraddress
+            type: str
+
+        - preshared_key
+            This key must match on both peers.
+            default: null
+            type: str
+
+        - protocol
+            IP family
+            choices: [inet, inet6, both]
+            default: inet
+            type: str
+
+        - rand_time
+            A random value up to this amount will be subtracted from
+            Rekey Time/Reauth Time to avoid simultaneous
+            renegotiation.
+            default: null
+            type: int
+
+        - reauth_time
+            Time, in seconds, before an IKE SA is torn down and
+            recreated from scratch, including authentication.
+            default: null
+            type: int
+
+        - rekey_time
+            Time, in seconds, before an IKE SA establishes new keys.
+            default: null
+            type: int
+
+        - remote_gateway
+            Public IP address or host name of the remote gateway.
+            default: null
+            type: str
+
+        - responderonly
+            Enable this option to never initiate this connection from
+            this side, only respond to incoming requests.
+            default: false
+            type: bool
+
+        - splitconn
+            (IKEv2 only) Enable this to split connection entries with
+            multiple phase 2 configurations
+            default: false
+            type: bool
+
+        - state
+            State in which to leave the IPsec tunnel
+            choices: [present, absent]
+            default: present
+            type: str
 
 - apply
-  Apply VPN configuration on target pfSense
-  [Default: True]
-  type: bool
+        Apply VPN configuration on target pfSense
+        default: true
+        type: bool
 
 - purge_ipsec_p2s
-  delete all the phase2 that are not defined into aggregated_ipsec_p2s
-  [Default: False]
-  type: bool
+        delete all the phase2 that are not defined into
+        aggregated_ipsec_p2s
+        default: false
+        type: bool
 
 - purge_ipsec_proposals
-  delete all the phase1 proposals that are not defined into aggregated_ipsec_proposals
-  [Default: False]
-  type: bool
+        delete all the phase1 proposals that are not defined into
+        aggregated_ipsec_proposals
+        default: false
+        type: bool
 
 - purge_ipsecs
-  delete all the ipsec tunnels that are not defined into aggregated_ipsecs
-  [Default: False]
-  type: bool
+        delete all the IPsec tunnels that are not defined into
+        aggregated_ipsecs
+        default: false
+        type: bool
 
 
 NOTES:
-      * aggregated_* use the same options definitions than pfsense corresponding module
+      * aggregated_* use the same options definitions than
+        pfsense corresponding module
 
 
 AUTHOR: Frederic Bor (@f-bor)
-  METADATA:
-    status:
-    - preview
-    supported_by: community
-  
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
 
 EXAMPLES:
 
@@ -534,23 +504,28 @@ EXAMPLES:
 
 
 RETURN VALUES:
+- result_ipsec_p2s
+        the set of commands that would be pushed to the remote device
+        (if pfSense had a CLI)
+        returned: success
+        sample: ['create ipsec_p2 ''test_p2'' on ''test_tunnel'', disabled=''False'', mode=''vti'',
+            local=''1.2.3.1'', ...', delete ipsec_p2 'test_p2' on 'test_tunnel']
+        type: list
 
-result_ipsecs:
-    description: the set of separators commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: success
-    type: list
-    sample: ["create ipsec 'test_tunnel', iketype='ikev2', protocol='inet', interface='wan', remote_gateway='1.2.3.4', ...", "delete ipsec 'test_tunnel'"]
-result_ipsec_proposals:
-    description: the set of commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: success
-    type: list
-    sample: [
-  "create ipsec_proposal on 'test_tunnel', encryption='aes128gcm', key_length=128, hash='sha256', dhgroup='14'",
-  "delete ipsec_proposal on 'test_tunnel', encryption='aes128gcm', key_length=128, hash='sha256', dhgroup='14'",
-    ]
-result_ipsec_p2s:
-    description: the set of commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: success
-    type: list
-    sample: ["create ipsec_p2 'test_p2' on 'test_tunnel', disabled='False', mode='vti', local='1.2.3.1', ...", "delete ipsec_p2 'test_p2' on 'test_tunnel'"]
+- result_ipsec_proposals
+        the set of commands that would be pushed to the remote device
+        (if pfSense had a CLI)
+        returned: success
+        sample: ['create ipsec_proposal on ''test_tunnel'', encryption=''aes128gcm'', key_length=128,
+            hash=''sha256'', dhgroup=''14''', 'delete ipsec_proposal on ''test_tunnel'', encryption=''aes128gcm'',
+            key_length=128, hash=''sha256'', dhgroup=''14''']
+        type: list
+
+- result_ipsecs
+        the set of separators commands that would be pushed to the
+        remote device (if pfSense had a CLI)
+        returned: success
+        sample: ['create ipsec ''test_tunnel'', iketype=''ikev2'', protocol=''inet'', interface=''wan'',
+            remote_gateway=''1.2.3.4'', ...', delete ipsec 'test_tunnel']
+        type: list
 ```

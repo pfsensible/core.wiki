@@ -1,113 +1,119 @@
+# pfsensible.core.pfsense_interface
 ```
-> PFSENSE_INTERFACE    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_interface.py)
 
-  Manage pfSense interfaces.
+        Manage pfSense interfaces.
 
-  * This module is maintained by The Ansible Community
+ADDED IN: version 0.1.0 of pfsensible.core
+
 OPTIONS (= is mandatory):
 
 - blockbogons
-  Blocks traffic from reserved IP addresses (but not RFC 1918) or not yet assigned by IANA.
-  [Default: (null)]
-  type: bool
+        Blocks traffic from reserved IP addresses (but not RFC 1918)
+        or not yet assigned by IANA.
+        default: null
+        type: bool
 
 - blockpriv
-  Blocks traffic from IP addresses that are reserved for private networks.
-  [Default: (null)]
-  type: bool
+        Blocks traffic from IP addresses that are reserved for private
+        networks.
+        default: null
+        type: bool
 
 = descr
-  Description (name) for the interface.
-
-  type: str
+        Description (name) for the interface.
+        type: str
 
 - enable
-  Enable interface.
-  [Default: (null)]
-  type: bool
+        Enable interface.
+        default: false
+        type: bool
 
 - interface
-  Network port to which assign the interface.
-  [Default: (null)]
-  type: str
+        Network port to which assign the interface.
+        default: null
+        type: str
 
 - interface_descr
-  Network port descr to which assign the interface.
-  [Default: (null)]
-  type: str
+        Network port descr to which assign the interface.
+        default: null
+        type: str
 
 - ipv4_address
-  IPv4 Address.
-  [Default: (null)]
-  type: str
+        IPv4 Address.
+        default: null
+        type: str
 
 - ipv4_gateway
-  IPv4 gateway for this interface.
-  [Default: (null)]
-  type: str
+        IPv4 gateway for this interface.
+        default: null
+        type: str
 
 - ipv4_prefixlen
-  IPv4 subnet prefix length.
-  [Default: 24]
-  type: int
+        IPv4 subnet prefix length.
+        default: 24
+        type: int
 
 - ipv4_type
-  IPv4 Configuration Type.
-  (Choices: none, static, dhcp)[Default: none]
-  type: str
+        IPv4 Configuration Type.
+        choices: [none, static, dhcp]
+        default: none
+        type: str
 
 - ipv6_address
-  IPv6 Address.
-  [Default: (null)]
-  type: str
+        IPv6 Address.
+        default: null
+        type: str
 
 - ipv6_gateway
-  IPv6 gateway for this interface.
-  [Default: (null)]
-  type: str
+        IPv6 gateway for this interface.
+        default: null
+        type: str
 
 - ipv6_prefixlen
-  IPv6 subnet prefix length.
-  [Default: 128]
-  type: int
+        IPv6 subnet prefix length.
+        default: 128
+        type: int
 
 - ipv6_type
-  IPv4 Configuration Type.
-  (Choices: none, static, slaac)[Default: none]
-  type: str
+        IPv4 Configuration Type.
+        choices: [none, static, slaac]
+        default: none
+        type: str
 
 - mac
-  Used to modify ("spoof") the MAC address of this interface.
-  [Default: (null)]
-  type: str
+        Used to modify ("spoof") the MAC address of this interface.
+        default: null
+        type: str
 
 - mss
-  MSS clamping for TCP connections.
-  [Default: (null)]
-  type: int
+        MSS clamping for TCP connections.
+        default: null
+        type: int
 
 - mtu
-  Maximum transmission unit
-  [Default: (null)]
-  type: int
+        Maximum transmission unit
+        default: null
+        type: int
 
 - speed_duplex
-  Set speed and duplex mode for this interface.
-  [Default: autoselect]
-  type: str
+        Set speed and duplex mode for this interface.
+        default: autoselect
+        type: str
 
 - state
-  State in which to leave the interface.
-  (Choices: present, absent)[Default: present]
-  type: str
+        State in which to leave the interface.
+        choices: [present, absent]
+        default: present
+        type: str
 
 
 AUTHOR: Frederic Bor (@f-bor)
-  METADATA:
-    status:
-    - preview
-    supported_by: community
-  
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
 
 EXAMPLES:
 
@@ -125,13 +131,17 @@ EXAMPLES:
 
 
 RETURN VALUES:
+- commands
+        The set of commands that would be pushed to the remote device
+        (if pfSense had a CLI).
+        returned: always
+        sample: ['create interface ''voice'', port=''mvneta0.100'', speed_duplex=''autoselect'', enable=''True''',
+          delete interface 'voice']
+        type: list
 
-commands:
-    description: the set of commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: always
-    type: list
-    sample: [
-  "create interface 'voice', port='mvneta0.100', speed_duplex='autoselect', enable='True'",
-  "delete interface 'voice'"
-    ]
+- ifname
+        The pseudo-device name of the interface.
+        returned: always
+        sample: opt1
+        type: str
 ```

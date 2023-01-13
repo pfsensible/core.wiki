@@ -1,54 +1,56 @@
-# pfsense_rule_separator
+# pfsensible.core.pfsense_rule_separator
 ```
-> PFSENSE_RULE_SEPARATOR    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_rule_separator.py)
 
-        Manage pfSense rule separators
+        Manage pfSense firewall rule separators
 
-  * This module is maintained by The Ansible Community
+ADDED IN: version 0.1.0 of pfsensible.core
+
 OPTIONS (= is mandatory):
 
 - after
         Rule to go after, or "top"
-        [Default: (null)]
+        default: null
         type: str
 
 - before
         Rule to go before, or "bottom"
-        [Default: (null)]
+        default: null
         type: str
 
 - color
         The separator's color
-        (Choices: info, warning, danger, success)[Default: info]
+        choices: [info, warning, danger, success]
+        default: info
         type: str
 
 - floating
         Is the rule on floating tab
-        [Default: (null)]
+        default: null
         type: bool
 
-= interface
+- interface
         The interface for the separator
-
+        default: null
         type: str
 
 = name
         The name of the separator
-
         type: str
 
-= state
+- state
         State in which to leave the separator
-        (Choices: present, absent)[Default: present]
+        choices: [present, absent]
+        default: present
         type: str
 
 
 AUTHOR: Frederic Bor (@f-bor)
-        METADATA:
-          status:
-          - preview
-          supported_by: community
-        
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
 
 EXAMPLES:
 
@@ -66,10 +68,11 @@ EXAMPLES:
 
 
 RETURN VALUES:
-
-commands:
-    description: the set of separators commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: success
-    type: list
-    sample: ["create rule_separator 'SSH', interface='lan', color='info'", "update rule_separator 'SSH' set color='warning'", "delete rule_separator 'SSH'"]
+- commands
+        the set of separators commands that would be pushed to the
+        remote device (if pfSense had a CLI)
+        returned: success
+        sample: ['create rule_separator ''SSH'', interface=''lan'', color=''info''', update rule_separator
+            'SSH' set color='warning', delete rule_separator 'SSH']
+        type: list
 ```

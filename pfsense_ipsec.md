@@ -1,183 +1,212 @@
+# pfsensible.core.pfsense_ipsec
 ```
-> PFSENSE_IPSEC    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_ipsec.py)
 
-  Manage pfSense ipsec tunnels and phase 1 options
+        Manage pfSense IPsec tunnels and phase 1 options
 
-  * This module is maintained by The Ansible Community
+ADDED IN: version 0.1.0 of pfsensible.core
+
 OPTIONS (= is mandatory):
 
 - apply
-  Apply VPN configuration on target pfSense
-  [Default: True]
-  type: bool
+        Apply VPN configuration on target pfSense
+        default: true
+        type: bool
 
 - authentication_method
-  Authenticatin method. Must match the setting chosen on the remote side.
-  (Choices: pre_shared_key, rsasig)[Default: (null)]
-  type: str
+        Authenticatin method. Must match the setting chosen on the
+        remote side.
+        choices: [pre_shared_key, rsasig]
+        default: null
+        type: str
 
 - certificate
-  a certificate previously configured
-  [Default: (null)]
-  type: str
+        a certificate previously configured
+        default: null
+        type: str
 
 - certificate_authority
-  a certificate authority previously configured
-  [Default: (null)]
-  type: str
+        a certificate authority previously configured
+        default: null
+        type: str
 
 = descr
-  The description of the ipsec tunnel
-  [Default: None]
-  type: str
+        The description of the IPsec tunnel
+        default: null
+        type: str
 
 - disable_reauth
-  (IKEv2 only) Whether rekeying of an IKE_SA should also reauthenticate the peer. In IKEv1, reauthentication is always done.
-  [Default: False]
-  type: bool
+        (IKEv2 only) Whether rekeying of an IKE_SA should also
+        reauthenticate the peer. In IKEv1, reauthentication is always
+        done.
+        default: false
+        type: bool
 
 - disable_rekey
-  Disables renegotiation when a connection is about to expire (deprecated with pfSense 2.5.0)
-  [Default: (null)]
-  type: bool
+        Disables renegotiation when a connection is about to expire
+        (deprecated with pfSense 2.5.0)
+        default: null
+        type: bool
 
 - disabled
-  Set this option to disable this phase1 without removing it from the list.
-  [Default: (null)]
-  type: bool
+        Set this option to disable this phase1 without removing it
+        from the list.
+        default: null
+        type: bool
 
 - dpd_delay
-  Delay between requesting peer acknowledgement.
-  [Default: 10]
-  type: int
+        Delay between requesting peer acknowledgement.
+        default: 10
+        type: int
 
 - dpd_maxfail
-  Number of consecutive failures allowed before disconnect.
-  [Default: 5]
-  type: int
+        Number of consecutive failures allowed before disconnect.
+        default: 5
+        type: int
 
 - enable_dpd
-  Enable dead peer detection
-  [Default: True]
-  type: bool
+        Enable dead peer detection
+        default: true
+        type: bool
 
 - gw_duplicates
-  Allow multiple phase 1 configurations with the same endpoint
-  [Default: (null)]
-  type: bool
+        Allow multiple phase 1 configurations with the same endpoint
+        default: null
+        type: bool
 
 - iketype
-  Internet Key Exchange protocol version to be used. Auto uses IKEv2 when initiator, and accepts either IKEv1 or IKEv2 as responder.
-  (Choices: ikev1, ikev2, auto)[Default: (null)]
-  type: str
+        Internet Key Exchange protocol version to be used. Auto uses
+        IKEv2 when initiator, and accepts either IKEv1 or IKEv2 as
+        responder.
+        choices: [ikev1, ikev2, auto]
+        default: null
+        type: str
 
 - interface
-  Interface for the local endpoint of this phase1 entry.  Can be a virtual IP name or address prefixed with "vip:".
-  [Default: (null)]
-  type: str
+        Interface for the local endpoint of this phase1 entry.  Can be
+        a virtual IP name or address prefixed with "vip:".
+        default: null
+        type: str
 
 - lifetime
-  The lifetime defines how often the connection will be rekeyed, in seconds.
-  [Default: 28800]
-  type: int
+        The lifetime defines how often the connection will be rekeyed,
+        in seconds.
+        default: 28800
+        type: int
 
 - margintime
-  How long before connection expiry or keying-channel expiry should attempt to negotiate a replacement begin (deprecated with pfSense 2.5.0)
-  [Default: (null)]
-  type: int
+        How long before connection expiry or keying-channel expiry
+        should attempt to negotiate a replacement begin (deprecated
+        with pfSense 2.5.0)
+        default: null
+        type: int
 
 - mobike
-  (IKEv2 only) Set this option to control the use of MOBIKE
-  (Choices: on, off)[Default: off]
-  type: str
+        (IKEv2 only) Set this option to control the use of MOBIKE
+        choices: ['on', 'off']
+        default: 'off'
+        type: str
 
 - mode
-  Negotiation mode. Aggressive is more flexible, but less secure. Only for IkeV1 or Auto.
-  (Choices: main, aggressive)[Default: (null)]
-  type: str
+        Negotiation mode. Aggressive is more flexible, but less
+        secure. Only for IkeV1 or Auto.
+        choices: [main, aggressive]
+        default: null
+        type: str
 
 - myid_data
-  Local identifier value.
-  [Default: (null)]
-  type: str
+        Local identifier value.
+        default: null
+        type: str
 
 - myid_type
-  Local identifier type.
-  (Choices: myaddress, address, fqdn, user_fqdn, asn1dn, keyid tag, dyn_dns)[Default: myaddress]
-  type: str
+        Local identifier type.
+        choices: [myaddress, address, fqdn, user_fqdn, asn1dn, keyid tag, dyn_dns]
+        default: myaddress
+        type: str
 
 - nat_traversal
-  Set this option to enable the use of NAT-T (i.e. the encapsulation of ESP in UDP packets) if needed, which can help with clients that are behind restrictive firewalls.
-  (Choices: on, force)[Default: on]
-  type: str
+        Set this option to enable the use of NAT-T (i.e. the
+        encapsulation of ESP in UDP packets) if needed, which can help
+        with clients that are behind restrictive firewalls.
+        choices: ['on', force]
+        default: 'on'
+        type: str
 
 - nattport
-  UDP port for NAT-T on the remote gateway.
-  [Default: (null)]
-  type: int
+        UDP port for NAT-T on the remote gateway.
+        default: null
+        type: int
 
 - peerid_data
-  Remote identifier value.
-  [Default: (null)]
-  type: str
+        Remote identifier value.
+        default: null
+        type: str
 
 - peerid_type
-  Remote identifier type.
-  (Choices: any, peeraddress, address, fqdn, user_fqdn, asn1dn, keyid tag)[Default: peeraddress]
-  type: str
+        Remote identifier type.
+        choices: [any, peeraddress, address, fqdn, user_fqdn, asn1dn, keyid tag]
+        default: peeraddress
+        type: str
 
 - preshared_key
-  This key must match on both peers.
-  [Default: (null)]
-  type: str
+        This key must match on both peers.
+        default: null
+        type: str
 
 - protocol
-  IP family
-  (Choices: inet, inet6, both)[Default: inet]
-  type: str
+        IP family
+        choices: [inet, inet6, both]
+        default: inet
+        type: str
 
 - rand_time
-  A random value up to this amount will be subtracted from Rekey Time/Reauth Time to avoid simultaneous renegotiation.
-  [Default: (null)]
-  type: int
+        A random value up to this amount will be subtracted from Rekey
+        Time/Reauth Time to avoid simultaneous renegotiation.
+        default: null
+        type: int
 
 - reauth_time
-  Time, in seconds, before an IKE SA is torn down and recreated from scratch, including authentication.
-  [Default: (null)]
-  type: int
+        Time, in seconds, before an IKE SA is torn down and recreated
+        from scratch, including authentication.
+        default: null
+        type: int
 
 - rekey_time
-  Time, in seconds, before an IKE SA establishes new keys.
-  [Default: (null)]
-  type: int
+        Time, in seconds, before an IKE SA establishes new keys.
+        default: null
+        type: int
 
 - remote_gateway
-  Public IP address or host name of the remote gateway.
-  [Default: (null)]
-  type: str
+        Public IP address or host name of the remote gateway.
+        default: null
+        type: str
 
 - responderonly
-  Enable this option to never initiate this connection from this side, only respond to incoming requests.
-  [Default: False]
-  type: bool
+        Enable this option to never initiate this connection from this
+        side, only respond to incoming requests.
+        default: false
+        type: bool
 
 - splitconn
-  (IKEv2 only) Enable this to split connection entries with multiple phase 2 configurations
-  [Default: False]
-  type: bool
+        (IKEv2 only) Enable this to split connection entries with
+        multiple phase 2 configurations
+        default: false
+        type: bool
 
 - state
-  State in which to leave the ipsec tunnel
-  (Choices: present, absent)[Default: present]
-  type: str
+        State in which to leave the IPsec tunnel
+        choices: [present, absent]
+        default: present
+        type: str
 
 
 AUTHOR: Frederic Bor (@f-bor)
-  METADATA:
-    status:
-    - preview
-    supported_by: community
-  
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
 
 EXAMPLES:
 
@@ -198,10 +227,11 @@ EXAMPLES:
 
 
 RETURN VALUES:
-
-commands:
-    description: the set of commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: always
-    type: list
-    sample: ["create ipsec 'test_tunnel', iketype='ikev2', protocol='inet', interface='wan', remote_gateway='1.2.3.4', ...", "delete ipsec 'test_tunnel'"]
+- commands
+        the set of commands that would be pushed to the remote device
+        (if pfSense had a CLI)
+        returned: always
+        sample: ['create ipsec ''test_tunnel'', iketype=''ikev2'', protocol=''inet'', interface=''wan'',
+            remote_gateway=''1.2.3.4'', ...', delete ipsec 'test_tunnel']
+        type: list
 ```

@@ -1,656 +1,687 @@
+# pfsensible.core.pfsense_aggregate
 ```
-> PFSENSE_AGGREGATE    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_aggregate.py)
 
-  Manage multiple pfSense aliases, rules, rule separators, interfaces and vlans
+        Manage multiple pfSense firewall aliases, rules, and rule
+        separators, plus interfaces and VLANs
 
-  * This module is maintained by The Ansible Community
+ADDED IN: version 0.1.0 of pfsensible.core
+
 OPTIONS (= is mandatory):
 
 - aggregated_aliases
-  Dict of aliases to apply on the target
-  [Default: (null)]
-  suboptions:
-    address:
-      default: null
-      description: The address of the alias. Use a space separator for multiple values
-      type: str
-    descr:
-      default: null
-      description: The description of the alias
-      type: str
-    detail:
-      default: null
-      description: The descriptions of the items. Use || separator between items
-      type: str
-    name:
-      description: The name of the alias
-      required: true
-      type: str
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the alias
-      type: str
-    type:
-      choices:
-      - host
-      - network
-      - port
-      - urltable
-      - urltable_ports
-      default: null
-      description: The type of the alias
-      type: str
-    updatefreq:
-      default: null
-      description: Update frequency in days for urltable
-      type: int
-  
-  type: list
+        Dict of aliases to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - address
+            The address of the alias. Use a space separator for
+            multiple values
+            default: null
+            type: str
+
+        - descr
+            The description of the alias
+            default: null
+            type: str
+
+        - detail
+            The descriptions of the items. Use || separator between
+            items
+            default: null
+            type: str
+
+        = name
+            The name of the alias
+            type: str
+
+        - state
+            State in which to leave the alias
+            choices: [present, absent]
+            default: present
+            type: str
+
+        - type
+            The type of the alias
+            choices: [host, network, port, urltable, urltable_ports]
+            default: null
+            type: str
+
+        - updatefreq
+            Update frequency in days for urltable
+            default: null
+            type: int
 
 - aggregated_interfaces
-  Dict of interfaces to apply on the target
-  [Default: (null)]
-  suboptions:
-    blockbogons:
-      description: Blocks traffic from reserved IP addresses (but not RFC 1918) or not
-        yet assigned by IANA.
-      required: false
-      type: bool
-    blockpriv:
-      description: Blocks traffic from IP addresses that are reserved for private networks.
-      required: false
-      type: bool
-    descr:
-      description: Description (name) for the interface.
-      required: true
-      type: str
-    enable:
-      description: Enable interface.
-      type: bool
-    interface:
-      description: Network port to which assign the interface.
-      type: str
-    interface_descr:
-      description: Network port descr to which assign the interface.
-      type: str
-    ipv4_address:
-      description: IPv4 Address.
-      required: false
-      type: str
-    ipv4_gateway:
-      description: IPv4 gateway for this interface.
-      required: false
-      type: str
-    ipv4_prefixlen:
-      default: 24
-      description: IPv4 subnet prefix length.
-      required: false
-      type: int
-    ipv4_type:
-      choices:
-      - none
-      - static
-      - dhcp
-      default: none
-      description: IPv4 Configuration Type.
-      type: str
-    ipv6_address:
-      description: IPv6 Address.
-      required: false
-      type: str
-    ipv6_gateway:
-      description: IPv6 gateway for this interface.
-      required: false
-      type: str
-    ipv6_prefixlen:
-      default: 128
-      description: IPv6 subnet prefix length.
-      required: false
-      type: int
-    ipv6_type:
-      choices:
-      - none
-      - static
-      - slaac
-      default: none
-      description: IPv4 Configuration Type.
-      type: str
-    mac:
-      description: Used to modify ("spoof") the MAC address of this interface.
-      required: false
-      type: str
-    mss:
-      description: MSS clamping for TCP connections.
-      required: false
-      type: int
-    mtu:
-      description: Maximum transmission unit
-      required: false
-      type: int
-    speed_duplex:
-      default: autoselect
-      description: Set speed and duplex mode for this interface.
-      required: false
-      type: str
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the interface.
-      type: str
-  
-  type: list
+        Dict of interfaces to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - blockbogons
+            Blocks traffic from reserved IP addresses (but not RFC
+            1918) or not yet assigned by IANA.
+            default: null
+            type: bool
+
+        - blockpriv
+            Blocks traffic from IP addresses that are reserved for
+            private networks.
+            default: null
+            type: bool
+
+        = descr
+            Description (name) for the interface.
+            type: str
+
+        - enable
+            Enable interface.
+            default: false
+            type: bool
+
+        - interface
+            Network port to which assign the interface.
+            default: null
+            type: str
+
+        - interface_descr
+            Network port descr to which assign the interface.
+            default: null
+            type: str
+
+        - ipv4_address
+            IPv4 Address.
+            default: null
+            type: str
+
+        - ipv4_gateway
+            IPv4 gateway for this interface.
+            default: null
+            type: str
+
+        - ipv4_prefixlen
+            IPv4 subnet prefix length.
+            default: 24
+            type: int
+
+        - ipv4_type
+            IPv4 Configuration Type.
+            choices: [none, static, dhcp]
+            default: none
+            type: str
+
+        - ipv6_address
+            IPv6 Address.
+            default: null
+            type: str
+
+        - ipv6_gateway
+            IPv6 gateway for this interface.
+            default: null
+            type: str
+
+        - ipv6_prefixlen
+            IPv6 subnet prefix length.
+            default: 128
+            type: int
+
+        - ipv6_type
+            IPv4 Configuration Type.
+            choices: [none, static, slaac]
+            default: none
+            type: str
+
+        - mac
+            Used to modify ("spoof") the MAC address of this
+            interface.
+            default: null
+            type: str
+
+        - mss
+            MSS clamping for TCP connections.
+            default: null
+            type: int
+
+        - mtu
+            Maximum transmission unit
+            default: null
+            type: int
+
+        - speed_duplex
+            Set speed and duplex mode for this interface.
+            default: autoselect
+            type: str
+
+        - state
+            State in which to leave the interface.
+            choices: [present, absent]
+            default: present
+            type: str
 
 - aggregated_nat_outbounds
-  Dict of nat_outbound rules to apply on the target
-  [Default: (null)]
-  suboptions:
-    address:
-      default: null
-      description: The translated to address, in {ALIAS,NETWORK}[:port] format. Leave
-        address part empty to use interface address.
-      required: false
-      type: str
-    after:
-      description: Rule to go after, or "top"
-      type: str
-    before:
-      description: Rule to go before, or "bottom"
-      type: str
-    descr:
-      default: null
-      description: The name of the nat rule
-      required: true
-      type: str
-    destination:
-      default: null
-      description: The matching destination address, in {any,ALIAS,NETWORK}[:port] format.
-      required: false
-      type: str
-    disabled:
-      default: false
-      description: Is the rule disabled
-      type: bool
-    interface:
-      description: The interface for the rule
-      required: false
-      type: str
-    invert:
-      default: false
-      description: Invert the sense of the destination match.
-      type: bool
-    ipprotocol:
-      choices:
-      - inet
-      - inet46
-      - inet6
-      default: inet46
-      description: The Internet Protocol version this rule applies to.
-      type: str
-    nonat:
-      default: false
-      description: This option will disable NAT for traffic matching this rule and stop
-        processing Outbound NAT rules
-      type: bool
-    nosync:
-      default: false
-      description: 'Prevents the rule on Master from automatically syncing to other
-        CARP members. This does NOT prevent the rule from being overwritten on Slave.
-  
-        '
-      type: bool
-    poolopts:
-      choices:
-      - ''
-      - round-robin
-      - round-robin sticky-address
-      - random
-      - random sticky-address
-      - source-hash
-      - bitmask
-      default: ''
-      description: When an address pool is used, there are several options available
-        that control how NAT translations happen on the pool.
-      type: str
-    protocol:
-      choices:
-      - any
-      - tcp
-      - udp
-      - tcp/udp
-      - icmp
-      - esp
-      - ah
-      - gre
-      - ipv6
-      - igmp
-      - carp
-      - pfsync
-      default: any
-      description: Which protocol this rule should match.
-      type: str
-    source:
-      default: null
-      description: The matching source address, in {any,(self),ALIAS,NETWORK}[:port]
-        format.
-      required: false
-      type: str
-    source_hash_key:
-      default: ''
-      description: 'The key that is fed to the hashing algorithm in hex format, preceeded
-        by "0x", or any string. A non-hex string is hashed using md5 to a hexadecimal
-        key. Defaults to a randomly generated value.
-  
-        '
-      required: false
-      type: str
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the rule
-      type: str
-    staticnatport:
-      default: false
-      description: Do not randomize source port
-      type: bool
-  
-  type: list
+        Dict of nat_outbound rules to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - address
+            The translated to address, in {ALIAS,NETWORK}[:port]
+            format. Leave address part empty to use interface address.
+            default: null
+            type: str
+
+        - after
+            Rule to go after, or "top"
+            default: null
+            type: str
+
+        - before
+            Rule to go before, or "bottom"
+            default: null
+            type: str
+
+        = descr
+            The name of the nat rule
+            default: null
+            type: str
+
+        - destination
+            The matching destination address, in
+            {any,ALIAS,NETWORK}[:port] format.
+            default: null
+            type: str
+
+        - disabled
+            Is the rule disabled
+            default: false
+            type: bool
+
+        - interface
+            The interface for the rule
+            default: null
+            type: str
+
+        - invert
+            Invert the sense of the destination match.
+            default: false
+            type: bool
+
+        - ipprotocol
+            The Internet Protocol version this rule applies to.
+            choices: [inet, inet46, inet6]
+            default: inet46
+            type: str
+
+        - nonat
+            This option will disable NAT for traffic matching this
+            rule and stop processing Outbound NAT rules
+            default: false
+            type: bool
+
+        - nosync
+            Prevents the rule on Master from automatically syncing to
+            other CARP members. This does NOT prevent the rule from
+            being overwritten on Slave.
+            default: false
+            type: bool
+
+        - poolopts
+            When an address pool is used, there are several options
+            available that control how NAT translations happen on the
+            pool.
+            choices: ['', round-robin, round-robin sticky-address, random, random sticky-address, source-hash,
+              bitmask]
+            default: ''
+            type: str
+
+        - protocol
+            Which protocol this rule should match.
+            choices: [any, tcp, udp, tcp/udp, icmp, esp, ah, gre, ipv6, igmp, carp, pfsync]
+            default: any
+            type: str
+
+        - source
+            The matching source address, in
+            {any,(self),ALIAS,NETWORK}[:port] format.
+            default: null
+            type: str
+
+        - source_hash_key
+            The key that is fed to the hashing algorithm in hex
+            format, preceeded by "0x", or any string. A non-hex string
+            is hashed using md5 to a hexadecimal key. Defaults to a
+            randomly generated value.
+            default: ''
+            type: str
+
+        - state
+            State in which to leave the rule
+            choices: [present, absent]
+            default: present
+            type: str
+
+        - staticnatport
+            Do not randomize source port
+            default: false
+            type: bool
 
 - aggregated_nat_port_forwards
-  Dict of nat_port_forward rules to apply on the target
-  [Default: (null)]
-  suboptions:
-    after:
-      description: Rule to go after, or "top"
-      type: str
-    associated_rule:
-      choices:
-      - associated
-      - unassociated
-      - pass
-      - none
-      default: associated
-      description: 'Choose one of Add an associated filter rule gets updated when the
-        port forward is updated, or Add an unassociated filter rule, or pass which passes
-        all traffic that matches the entry without having a firewall rule at all.
-  
-        '
-      type: str
-    before:
-      description: Rule to go before, or "bottom"
-      type: str
-    descr:
-      default: null
-      description: The name of the nat rule
-      required: true
-      type: str
-    destination:
-      default: null
-      description: The destination address, in [!]{IP,HOST,ALIAS,any,IP:INTERFACE,NET:INTERFACE}[:port]
-        format.
-      type: str
-    disabled:
-      default: false
-      description: Is the rule disabled
-      type: bool
-    interface:
-      description: The interface for the rule
-      required: false
-      type: str
-    natreflection:
-      choices:
-      - system-default
-      - enable
-      - purenat
-      - disable
-      default: system-default
-      description: Allows NAT reflection to be enabled or disabled on a per-port forward
-        basis.
-      type: str
-    nordr:
-      default: false
-      description: Disable redirection for traffic matching this rule
-      type: bool
-    nosync:
-      default: false
-      description: 'Prevents the rule on Master from automatically syncing to other
-        CARP members. This does NOT prevent the rule from being overwritten on Slave.
-  
-        '
-      type: bool
-    protocol:
-      choices:
-      - tcp
-      - udp
-      - tcp/udp
-      - icmp
-      - esp
-      - ah
-      - gre
-      - ipv6
-      - igmp
-      - pim
-      - ospf
-      default: tcp
-      description: Which protocol this rule should match.
-      type: str
-    source:
-      default: null
-      description: The source address, in [!]{IP,HOST,ALIAS,any,IP:INTERFACE,NET:INTERFACE}[:port]
-        format.
-      type: str
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the rule
-      type: str
-    target:
-      default: null
-      description: The translated to address, in {ALIAS,IP}[:port] format.
-      required: false
-      type: str
-  
-  type: list
+        Dict of nat_port_forward rules to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - after
+            Rule to go after, or "top"
+            default: null
+            type: str
+
+        - associated_rule
+            Choose one of Add an associated filter rule gets updated
+            when the port forward is updated, or Add an unassociated
+            filter rule, or pass which passes all traffic that matches
+            the entry without having a firewall rule at all.
+            choices: [associated, unassociated, pass, none]
+            default: associated
+            type: str
+
+        - before
+            Rule to go before, or "bottom"
+            default: null
+            type: str
+
+        = descr
+            The name of the nat rule
+            default: null
+            type: str
+
+        - destination
+            The destination address, in
+            [!]{IP,HOST,ALIAS,any,IP:INTERFACE,NET:INTERFACE}[:port]
+            format.
+            default: null
+            type: str
+
+        - disabled
+            Is the rule disabled
+            default: false
+            type: bool
+
+        - interface
+            The interface for the rule
+            default: null
+            type: str
+
+        - natreflection
+            Allows NAT reflection to be enabled or disabled on a per-
+            port forward basis.
+            choices: [system-default, enable, purenat, disable]
+            default: system-default
+            type: str
+
+        - nordr
+            Disable redirection for traffic matching this rule
+            default: false
+            type: bool
+
+        - nosync
+            Prevents the rule on Master from automatically syncing to
+            other CARP members. This does NOT prevent the rule from
+            being overwritten on Slave.
+            default: false
+            type: bool
+
+        - protocol
+            Which protocol this rule should match.
+            choices: [tcp, udp, tcp/udp, icmp, esp, ah, gre, ipv6, igmp, pim, ospf]
+            default: tcp
+            type: str
+
+        - source
+            The source address, in
+            [!]{IP,HOST,ALIAS,any,IP:INTERFACE,NET:INTERFACE}[:port]
+            format.
+            default: null
+            type: str
+
+        - state
+            State in which to leave the rule
+            choices: [present, absent]
+            default: present
+            type: str
+
+        - target
+            The translated to address, in {ALIAS,IP}[:port] format.
+            default: null
+            type: str
 
 - aggregated_rule_separators
-  Dict of rule separators to apply on the target
-  [Default: (null)]
-  suboptions:
-    after:
-      description: Rule to go after, or "top"
-      type: str
-    before:
-      description: Rule to go before, or "bottom"
-      type: str
-    color:
-      choices:
-      - info
-      - warning
-      - danger
-      - success
-      default: info
-      description: The separator's color
-      type: str
-    floating:
-      description: Is the rule on floating tab
-      type: bool
-    interface:
-      description: The interface for the separator
-      type: str
-    name:
-      description: The name of the separator
-      required: true
-      type: str
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the separator
-      type: str
-  
-  type: list
+        Dict of rule separators to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - after
+            Rule to go after, or "top"
+            default: null
+            type: str
+
+        - before
+            Rule to go before, or "bottom"
+            default: null
+            type: str
+
+        - color
+            The separator's color
+            choices: [info, warning, danger, success]
+            default: info
+            type: str
+
+        - floating
+            Is the rule on floating tab
+            default: null
+            type: bool
+
+        - interface
+            The interface for the separator
+            default: null
+            type: str
+
+        = name
+            The name of the separator
+            type: str
+
+        - state
+            State in which to leave the separator
+            choices: [present, absent]
+            default: present
+            type: str
 
 - aggregated_rules
-  Dict of rules to apply on the target
-  [Default: (null)]
-  suboptions:
-    ackqueue:
-      description: QOS acknowledge queue
-      type: str
-    action:
-      choices:
-      - pass
-      - block
-      - match
-      - reject
-      default: pass
-      description: The action of the rule
-      type: str
-    after:
-      description: Rule to go after, or `top'
-      type: str
-    before:
-      description: Rule to go before, or `bottom'
-      type: str
-    destination:
-      default: null
-      description: The destination address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}
-        format.
-      type: str
-    destination_port:
-      default: null
-      description:
-      - Destination port or port range specification.
-      - This can either be a alias or a port number.
-      - An inclusive range can also be specified, using the format `first-last'..
-      type: str
-    direction:
-      choices:
-      - any
-      - in
-      - out
-      description: Direction floating rule applies to
-      type: str
-    disabled:
-      default: false
-      description: Is the rule disabled
-      type: bool
-    floating:
-      description: Is the rule floating
-      type: bool
-    gateway:
-      default: default
-      description: Leave as `default' to use the system routing table or choose a gateway
-        to utilize policy based routing.
-      type: str
-    icmptype:
-      default: any
-      description:
-      - One or more of these ICMP subtypes may be specified, separated by comma, or
-        `any' for all of them.
-      - The types must match ip protocol.
-      - althost, dataconv, echorep, echoreq, fqdnrep, fqdnreq, groupqry, grouprep, groupterm,
-        inforep, inforeq, ipv6-here,
-      - ipv6-where, listendone, listenrep, listqry, maskrep, maskreq, mobredir, mobregrep,
-        mobregreq, mtrace, mtraceresp,
-      - neighbradv, neighbrsol, niqry, nirep, paramprob, photuris, redir, routeradv,
-        routersol, routrrenum, skip, squench,
-      - timerep, timereq, timex, toobig, trace, unreach, wrurep, wrureq
-      type: str
-    in_queue:
-      description: Limiter queue for traffic coming into the chosen interface
-      type: str
-    interface:
-      description: The interface for the rule
-      required: true
-      type: str
-    ipprotocol:
-      choices:
-      - inet
-      - inet46
-      - inet6
-      default: inet
-      description: The IP protocol
-      type: str
-    log:
-      description: Log packets matched by rule
-      type: bool
-    name:
-      default: null
-      description: The name the rule
-      required: true
-      type: str
-    out_queue:
-      description: Limiter queue for traffic leaving the chosen interface
-      type: str
-    protocol:
-      choices:
-      - any
-      - tcp
-      - udp
-      - tcp/udp
-      - icmp
-      - igmp
-      - ospf
-      - esp
-      - ah
-      - gre
-      - pim
-      - sctp
-      - pfsync
-      - carp
-      default: any
-      description: The protocol
-      type: str
-    queue:
-      description: QOS default queue
-      type: str
-    quick:
-      default: false
-      description: Set this option to apply this action to traffic that matches this
-        rule immediately
-      type: bool
-    sched:
-      description: Schedule day/time when the rule must be active
-      required: false
-      type: str
-    source:
-      default: null
-      description: The source address, in [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}
-        format.
-      type: str
-    source_port:
-      default: null
-      description:
-      - Source port or port range specification.
-      - This can either be a alias or a port number.
-      - An inclusive range can also be specified, using the format `first-last'..
-      type: str
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the rule
-      type: str
-    statetype:
-      choices:
-      - keep state
-      - sloppy state
-      - synproxy state
-      - none
-      default: keep state
-      description: State type
-      type: str
-    tcpflags_any:
-      description: Allow TCP packets with any flags set.
-      type: bool
-    tracker:
-      description: Rule tracking ID. Defaults to timestamp of rule creation.
-      type: int
-  
-  type: list
+        Dict of rules to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - ackqueue
+            QOS acknowledge queue
+            default: null
+            type: str
+
+        - action
+            The action of the rule
+            choices: [pass, block, match, reject]
+            default: pass
+            type: str
+
+        - after
+            Rule to go after, or `top'
+            default: null
+            type: str
+
+        - before
+            Rule to go before, or `bottom'
+            default: null
+            type: str
+
+        - destination
+            The destination address, in
+            [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}
+            format.
+            default: null
+            type: str
+
+        - destination_port
+            Destination port or port range specification.
+            This can either be a alias or a port number.
+            An inclusive range can also be specified, using the format
+            `first-last'..
+            default: null
+            type: str
+
+        - direction
+            Direction floating rule applies to
+            choices: [any, in, out]
+            default: null
+            type: str
+
+        - disabled
+            Is the rule disabled
+            default: false
+            type: bool
+
+        - floating
+            Is the rule floating
+            default: null
+            type: bool
+
+        - gateway
+            Leave as `default' to use the system routing table or
+            choose a gateway to utilize policy based routing.
+            default: default
+            type: str
+
+        - icmptype
+            One or more of these ICMP subtypes may be specified,
+            separated by comma, or `any' for all of them.
+            The types must match ip protocol.
+            althost, dataconv, echorep, echoreq, fqdnrep, fqdnreq,
+            groupqry, grouprep, groupterm, inforep, inforeq,
+            ipv6-here,
+            ipv6-where, listendone, listenrep, listqry, maskrep,
+            maskreq, mobredir, mobregrep, mobregreq, mtrace,
+            mtraceresp,
+            neighbradv, neighbrsol, niqry, nirep, paramprob, photuris,
+            redir, routeradv, routersol, routrrenum, skip, squench,
+            timerep, timereq, timex, toobig, trace, unreach, wrurep,
+            wrureq
+            default: any
+            type: str
+
+        - in_queue
+            Limiter queue for traffic coming into the chosen interface
+            default: null
+            type: str
+
+        = interface
+            The interface for the rule
+            type: str
+
+        - ipprotocol
+            The IP protocol
+            choices: [inet, inet46, inet6]
+            default: inet
+            type: str
+
+        - log
+            Log packets matched by rule
+            default: null
+            type: bool
+
+        = name
+            The name the rule
+            default: null
+            type: str
+
+        - out_queue
+            Limiter queue for traffic leaving the chosen interface
+            default: null
+            type: str
+
+        - protocol
+            The protocol
+            choices: [any, tcp, udp, tcp/udp, icmp, igmp, ospf, esp, ah, gre, pim, sctp, pfsync, carp]
+            default: any
+            type: str
+
+        - queue
+            QOS default queue
+            default: null
+            type: str
+
+        - quick
+            Set this option to apply this action to traffic that
+            matches this rule immediately
+            default: false
+            type: bool
+
+        - sched
+            Schedule day/time when the rule must be active
+            default: null
+            type: str
+
+        - source
+            The source address, in
+            [!]{IP,HOST,ALIAS,any,(self),IP:INTERFACE,NET:INTERFACE}
+            format.
+            default: null
+            type: str
+
+        - source_port
+            Source port or port range specification.
+            This can either be a alias or a port number.
+            An inclusive range can also be specified, using the format
+            `first-last'..
+            default: null
+            type: str
+
+        - state
+            State in which to leave the rule
+            choices: [present, absent]
+            default: present
+            type: str
+
+        - statetype
+            State type
+            choices: [keep state, sloppy state, synproxy state, none]
+            default: keep state
+            type: str
+
+        - tcpflags_any
+            Allow TCP packets with any flags set.
+            default: null
+            type: bool
+
+        - tracker
+            Rule tracking ID. Defaults to timestamp of rule creation.
+            default: null
+            type: str
 
 - aggregated_vlans
-  Dict of vlans to apply on the target
-  [Default: (null)]
-  suboptions:
-    descr:
-      default: null
-      description: The description of the vlan
-      type: str
-    interface:
-      description: The interface on which to declare the vlan. Friendly name (assignments)
-        can be used.
-      required: true
-      type: str
-    priority:
-      description: 802.1Q VLAN Priority code point. Must be between 0 and 7.
-      required: false
-      type: int
-    state:
-      choices:
-      - present
-      - absent
-      default: present
-      description: State in which to leave the vlan
-      type: str
-    vlan_id:
-      description: The vlan tag. Must be between 1 and 4094.
-      required: true
-      type: int
-  
-  type: list
+        Dict of VLANs to apply on the target
+        default: null
+        elements: dict
+        type: list
+
+        SUBOPTIONS:
+
+        - descr
+            The description of the VLAN
+            default: ''
+            type: str
+
+        = interface
+            The interface on which to declare the VLAN. Friendly name
+            (assignments) can be used.
+            type: str
+
+        - priority
+            802.1Q VLAN Priority code point. Must be between 0 and 7.
+            default: null
+            type: int
+
+        - state
+            State in which to leave the VLAN
+            choices: [present, absent]
+            default: present
+            type: str
+
+        = vlan_id
+            The VLAN tag. Must be between 1 and 4094.
+            type: int
 
 - interface_filter
-  only apply rules and rules separators on those interfaces (separated by space)
-  [Default: (null)]
-  type: str
+        only apply rules and rules separators on those interfaces
+        (separated by space)
+        default: null
+        type: str
 
 - order_rules
-  rules will be generated following the playbook order
-  [Default: False]
-  type: bool
+        rules will be generated following the playbook order
+        default: false
+        type: bool
 
 - purge_aliases
-  delete all the aliases that are not defined into aggregated_aliases
-  [Default: False]
-  type: bool
+        delete all the aliases that are not defined into
+        aggregated_aliases
+        default: false
+        type: bool
 
 - purge_interfaces
-  delete all the interfaces that are not defined into aggregated_interfaces
-  [Default: False]
-  type: bool
+        delete all the interfaces that are not defined into
+        aggregated_interfaces
+        default: false
+        type: bool
 
 - purge_nat_outbounds
-  delete all the nat_outbound rules that are not defined into aggregated_nat_outbounds
-  [Default: False]
-  type: bool
+        delete all the nat_outbound rules that are not defined into
+        aggregated_nat_outbounds
+        default: false
+        type: bool
 
 - purge_nat_port_forwards
-  delete all the nat_port_forward rules that are not defined into aggregated_nat_port_forwards
-  [Default: False]
-  type: bool
+        delete all the nat_port_forward rules that are not defined
+        into aggregated_nat_port_forwards
+        default: false
+        type: bool
 
 - purge_rule_separators
-  delete all the rule separators that are not defined into aggregated_rule_separators
-  [Default: False]
-  type: bool
+        delete all the rule separators that are not defined into
+        aggregated_rule_separators
+        default: false
+        type: bool
 
 - purge_rules
-  delete all the rules that are not defined into aggregated_rules
-  [Default: False]
-  type: bool
+        delete all the rules that are not defined into
+        aggregated_rules
+        default: false
+        type: bool
 
 - purge_vlans
-  delete all the vlans that are not defined into aggregated_vlans
-  [Default: False]
-  type: bool
+        delete all the VLANs that are not defined into
+        aggregated_vlans
+        default: false
+        type: bool
 
 
 NOTES:
-      * aggregated_* use the same options definitions than pfsense corresponding module
+      * aggregated_* use the same options definitions than
+        pfsense corresponding module
 
 
 AUTHOR: Frederic Bor (@f-bor)
-  METADATA:
-    status:
-    - preview
-    supported_by: community
-  
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
 
 EXAMPLES:
 
-- name: "Setup two vlans, three aliases, six rules, four separators, and delete everything else"
+- name: "Setup two VLANs, three aliases, six rules, four separators, and delete everything else"
   pfsense_aggregate:
     purge_aliases: true
     purge_rules: true
@@ -678,30 +709,41 @@ EXAMPLES:
 
 
 RETURN VALUES:
+- aggregated_rules
+        final set of rules
+        returned: success
+        sample: []
+        type: list
 
-result_aliases:
-    description: the set of aliases commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: success
-    type: list
-    sample: ["create alias 'adservers', type='host', address='10.0.0.1 10.0.0.2'", "update alias 'one_host' set address='10.9.8.7'", "delete alias 'one_alias'"]
-result_interfaces:
-    description: the set of interfaces commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: success
-    type: list
-    sample: ["create interface 'VOICE', port='mvneta1.100'", "create interface 'VIDEO', port='mvneta1.200'"]
-aggregated_rules:
-    description: final set of rules
-    returned: success
-    type: list
-    sample: []
-result_separators:
-    description: the set of separators commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: success
-    type: list
-    sample: ["create rule_separator 'SSH', interface='lan', color='info'", "update rule_separator 'SSH' set color='warning'", "delete rule_separator 'SSH'"]
-result_vlans:
-    description: the set of commands that would be pushed to the remote device (if pfSense had a CLI)
-    returned: success
-    type: list
-    sample: ["create vlan 'mvneta.100', descr='voice', priority='5'", "update vlan 'mvneta.100', set priority='6'", "delete vlan 'mvneta.100'"]
+- result_aliases
+        the set of aliases commands that would be pushed to the remote
+        device (if pfSense had a CLI)
+        returned: success
+        sample: ['create alias ''adservers'', type=''host'', address=''10.0.0.1 10.0.0.2''', update
+            alias 'one_host' set address='10.9.8.7', delete alias 'one_alias']
+        type: list
+
+- result_interfaces
+        the set of interfaces commands that would be pushed to the
+        remote device (if pfSense had a CLI)
+        returned: success
+        sample: ['create interface ''VOICE'', port=''mvneta1.100''', 'create interface ''VIDEO'',
+            port=''mvneta1.200''']
+        type: list
+
+- result_separators
+        the set of separators commands that would be pushed to the
+        remote device (if pfSense had a CLI)
+        returned: success
+        sample: ['create rule_separator ''SSH'', interface=''lan'', color=''info''', update rule_separator
+            'SSH' set color='warning', delete rule_separator 'SSH']
+        type: list
+
+- result_vlans
+        the set of commands that would be pushed to the remote device
+        (if pfSense had a CLI)
+        returned: success
+        sample: ['create vlan ''mvneta.100'', descr=''voice'', priority=''5''', 'update vlan ''mvneta.100'',
+            set priority=''6''', delete vlan 'mvneta.100']
+        type: list
 ```

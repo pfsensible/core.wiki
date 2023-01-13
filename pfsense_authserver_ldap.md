@@ -1,113 +1,152 @@
+# pfsensible.core.pfsense_authserver_ldap
 ```
-> PFSENSE_AUTHSERVER_LDAP    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_authserver_ldap.py)
 
-  Manage pfSense LDAP authentication servers
+        Manage pfSense LDAP authentication servers
 
-  * This module is maintained by The Ansible Community
+ADDED IN: version 0.1.0 of pfsensible.core
+
 OPTIONS (= is mandatory):
 
 - attr_group
-  LDAP Group naming attribute
-  [Default: cn]
-  type: str
+        LDAP Group naming attribute
+        default: cn
+        type: str
 
 - attr_groupobj
-  LDAP Group objectClass naming attribute
-  [Default: posixGroup]
-  type: str
+        LDAP Group objectClass naming attribute
+        default: posixGroup
+        type: str
 
 - attr_member
-  LDAP Group member naming attribute
-  [Default: member]
-  type: str
+        LDAP Group member naming attribute
+        default: member
+        type: str
 
 - attr_user
-  LDAP User naming attribute
-  [Default: cn]
-  type: str
+        LDAP User naming attribute
+        default: cn
+        type: str
 
 - authcn
-  Authentication containers added to basedn
-  [Default: (null)]
-  type: str
+        Authentication containers added to basedn
+        default: null
+        type: str
 
 - basedn
-  Search base DN
-  [Default: (null)]
-  type: str
+        Search base DN
+        default: null
+        type: str
 
 - binddn
-  Search bind DN
-  [Default: (null)]
-  type: str
+        Search bind DN
+        default: null
+        type: str
 
 - bindpw
-  Search bind password
-  [Default: (null)]
-  type: str
+        Search bind password
+        default: null
+        type: str
 
 - ca
-  Certificate Authority
-  [Default: global]
-  type: str
+        Certificate Authority
+        default: global
+        type: str
 
 - extended_enabled
-  Enable extended query
-  [Default: False]
-  type: bool
+        Enable extended query
+        default: false
+        type: bool
 
 - extended_query
-  Extended query
-  [Default: (null)]
-  type: str
+        Extended query
+        default: ''
+        type: str
 
 - host
-  The hostname or IP address of the authentication server
-  [Default: (null)]
-  type: str
+        The hostname or IP address of the authentication server
+        default: null
+        type: str
+
+- ldap_allow_unauthenticated
+        Allow unauthenticated bind (pfsense-CE >=2.5.0, pfsense-PLUS
+        >=21.2)
+        default: null
+        type: bool
+
+- ldap_nostrip_at
+        Do not strip away parts of the username after the @ symbol
+        default: null
+        type: bool
+
+- ldap_pam_groupdn
+        Shell Authentication Group DN (pfsense-CE >=2.5.0, pfsense-
+        PLUS >=21.2)
+        default: null
+        type: str
+
+- ldap_rfc2307
+        LDAP Server uses RFC 2307 style group membership (RFC 2307bis
+        when False)
+        default: null
+        type: bool
+
+- ldap_rfc2307_userdn
+        Use DN for username search (pfsense-CE >=2.5.0, pfsense-PLUS
+        >=21.2)
+        default: null
+        type: bool
+
+- ldap_utf8
+        UTF8 encode LDAP parameters before sending them to the server.
+        default: null
+        type: bool
 
 = name
-  The name of the authentication server
-
-  type: str
+        The name of the authentication server
+        type: str
 
 - port
-  Port to connect to
-  [Default: 389]
-  type: str
+        Port to connect to
+        default: '389'
+        type: str
 
 - protver
-  LDAP protocol version
-  (Choices: 2, 3)[Default: 3]
-  type: str
+        LDAP protocol version
+        choices: ['2', '3']
+        default: '3'
+        type: str
 
 - scope
-  Search scope
-  (Choices: one, subtree)[Default: (null)]
-  type: str
+        Search scope
+        choices: [one, subtree]
+        default: null
+        type: str
 
 - state
-  State in which to leave the authentication server
-  (Choices: present, absent)[Default: present]
-  type: str
+        State in which to leave the authentication server
+        choices: [present, absent]
+        default: present
+        type: str
 
 - timeout
-  Server timeout in seconds
-  [Default: 25]
-  type: str
+        Server timeout in seconds
+        default: '25'
+        type: str
 
 - transport
-  Transport to use
-  (Choices: tcp, starttls, ssl)[Default: (null)]
-  type: str
+        Transport to use
+        choices: [tcp, starttls, ssl]
+        default: null
+        type: str
 
 
 AUTHOR: Orion Poplawski (@opoplawski)
-  METADATA:
-    status:
-    - preview
-    supported_by: community
-  
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
 
 EXAMPLES:
 
@@ -132,6 +171,4 @@ EXAMPLES:
     name: AD
     state: absent
 
-
-RETURN VALUES:
 ```

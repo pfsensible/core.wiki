@@ -1,67 +1,71 @@
+# pfsensible.core.pfsense_user
 ```
-> PFSENSE_USER    (/home/fbor/ansible/lib/ansible/modules/network/pfsense/pfsense_user.py)
 
-  Manage pfSense users
+        Manage pfSense users
 
-  * This module is maintained by The Ansible Community
+ADDED IN: version 0.1.0 of pfsensible.core
+
 OPTIONS (= is mandatory):
 
 - authorizedkeys
-  Contents of ~/.ssh/authorized_keys.  Can be base64 encoded.
-  [Default: (null)]
-  type: str
+        Contents of ~/.ssh/authorized_keys.  Can be base64 encoded.
+        default: null
+        type: str
 
 - descr
-  Description of the user
-  [Default: (null)]
-  type: str
+        Description of the user
+        default: null
+        type: str
 
 - groups
-  Groups of the user.
-  [Default: (null)]
-  elements: str
-  type: list
+        Groups of the user.
+        default: null
+        elements: str
+        type: list
 
 = name
-  The name of the user
-
-  type: str
+        The name of the user.
+        type: str
 
 - password
-  bcrypt encrypted password of the user.
-  [Default: (null)]
-  type: str
+        bcrypt encrypted password of the user.
+        default: null
+        type: str
 
 - priv
-  A list of privileges to assign.
-  Allowed values include page-all, user-shell-access.
-  [Default: (null)]
-  elements: str
-  type: list
+        A list of privileges to assign.
+        Allowed values include page-all, user-shell-access.
+        default: null
+        elements: str
+        type: list
 
 - scope
-  Scope of the user ('user' is a normal user)
-  (Choices: user, system)[Default: user]
-  type: str
+        Scope of the user ('user' is a normal user, use 'system' for
+        'admin' user).
+        choices: [user, system]
+        default: user
+        type: str
 
 - state
-  State in which to leave the user
-  (Choices: present, absent)[Default: present]
-  type: str
+        State in which to leave the user.
+        choices: [present, absent]
+        default: present
+        type: str
 
 - uid
-  UID of the user.
-  Will use next available UID if not specified.
-  [Default: (null)]
-  type: str
+        UID of the user.
+        Will use next available UID if not specified.
+        default: null
+        type: str
 
 
 AUTHOR: Orion Poplawski (@opoplawski)
-  METADATA:
-    status:
-    - preview
-    supported_by: community
-  
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
 
 EXAMPLES:
 
@@ -78,6 +82,4 @@ EXAMPLES:
     name: operator
     state: absent
 
-
-RETURN VALUES:
 ```
