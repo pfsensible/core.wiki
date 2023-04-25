@@ -1,0 +1,23 @@
+# pfsensible.core.pfsense_rewrite_config
+```
+
+        Rewrite pfSense config.xml
+
+ADDED IN: version 0.5.3 of pfsensible.core
+
+AUTHOR: Orion Poplawski (@opoplawski)
+
+METADATA:
+  metadata_version: '1.1'
+  status:
+  - preview
+  supported_by: community
+
+EXAMPLES:
+
+- name: Rewrite pfSense config.xml
+  pfsense_rewrite_config:
+
+
+RETURN VALUES:
+```
