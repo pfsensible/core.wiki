@@ -8,9 +8,9 @@ ADDED IN: version 0.1.0 of pfsensible.core
 OPTIONS (= is mandatory):
 
 - authmode
-        Authentication Server ('Local Database' means local), use name
-        of configured ldap or radius server
-        default: Local Database
+        Authentication Server ('Local Database' means local
+        (Default)), use name of configured ldap or radius server
+        default: null
         type: str
 
 - dashboardavailablewidgetspanel
@@ -53,12 +53,13 @@ OPTIONS (= is mandatory):
 
 - dnslocalhost
         Do not use the DNS Forwarder/DNS Resolver as a DNS server for
-        the firewall. "" Use local DNS, fall back to remote DNS server
-        "local" Use local DNS, ignore remote DNS server "remote" Use
-        remote DNS server, ignore local DNS true will be mapped to
-        "remote" false will be mapped to ""
+        the firewall. "" Use local DNS (127.0.0.1), fall back to
+        remote DNS servers (Default) "local" Use local DNS (127.0.0),
+        ignore remote DNS servers "remote" Use remote DNS server,
+        ignore local DNS true will be mapped to "remote" false will be
+        mapped to ""
         choices: ['', local, remote, 'true', 'false']
-        default: ''
+        default: null
         type: str
 
 - domain
@@ -107,15 +108,16 @@ OPTIONS (= is mandatory):
         type: bool
 
 - session_timeout
-        Time in minutes to expire idle management sessions (0 means no
-        expiration)
-        default: 240
+        Time in minutes to expire idle management sessions. The
+        default is 4 hours (240 minutes). Use 0 to never expire
+        sessions. NOTE: This is a security risk!
+        default: null
         type: int
 
 - shellauth
         Use Authentication Server for Shell Authentication (pfsense-CE
-        >=2.5.0, pfsense-PLUS >=21.2)
-        default: false
+        >=2.5.0, pfsense-PLUS >=21.2). Default is false.
+        default: null
         type: bool
 
 - statusmonitoringsettingspanel

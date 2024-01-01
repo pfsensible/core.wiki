@@ -320,6 +320,12 @@ OPTIONS (= is mandatory):
             default: null
             type: str
 
+        - ipprotocol
+            The IP protocol
+            choices: [inet, inet6]
+            default: inet
+            type: str
+
         - natreflection
             Allows NAT reflection to be enabled or disabled on a per-
             port forward basis.
@@ -531,6 +537,11 @@ OPTIONS (= is mandatory):
             default: null
             type: str
 
+        - queue_error
+            Raise an error if a specified queue is missing
+            default: true
+            type: bool
+
         - quick
             Set this option to apply this action to traffic that
             matches this rule immediately
@@ -611,6 +622,18 @@ OPTIONS (= is mandatory):
         = vlan_id
             The VLAN tag. Must be between 1 and 4094.
             type: int
+
+- ignored_aliases
+        aliases that will be ignored (won't be auto deleted)
+        default: []
+        elements: str
+        type: list
+
+- ignored_rules
+        rules that will be ignored (won't be auto deleted)
+        default: []
+        elements: str
+        type: list
 
 - interface_filter
         only apply rules and rules separators on those interfaces

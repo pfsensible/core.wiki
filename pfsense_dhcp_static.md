@@ -19,6 +19,7 @@ OPTIONS (= is mandatory):
 
 - ddnsdomainkeyalgorithm
         The ddns key algorithm
+        choices: [hmac-md5, hmac-sha1, hmac-sha224, hmac-sha256, hmac-sha384, hmac-sha512]
         default: null
         type: str
 
@@ -109,7 +110,8 @@ OPTIONS (= is mandatory):
         type: str
 
 - macaddr
-        The mac address
+        The mac address.  At least one of `name' or `macaddr' is
+        required.
         default: null
         type: str
 
@@ -118,12 +120,16 @@ OPTIONS (= is mandatory):
         default: null
         type: str
 
-= name
-        The client name identifier
+- name
+        The client name identifier.  At least one of `name' or
+        `macaddr' is required.
+        aliases: [cid]
+        default: null
         type: str
 
 - netif
-        The network interface
+        The network interface.  This defaults to the only enabled DHCP
+        interface if there is only one.
         default: null
         type: str
 
@@ -159,6 +165,13 @@ OPTIONS (= is mandatory):
         default: null
         type: str
 
+- uefihttpboot
+        UEFI HTTPBoot URL
+        default: null
+        type: str
+        added in: version 0.5.2 of pfsensible.core
+
+
 - winsserver
         The WINS server
         default: null
@@ -188,4 +201,11 @@ EXAMPLES:
     name: "test"
     state: absent
 
+
+RETURN VALUES:
+- netif
+        The selected interface
+        returned: success
+        sample: lan
+        type: str
 ```

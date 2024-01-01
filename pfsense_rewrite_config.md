@@ -1,7 +1,8 @@
 # pfsensible.core.pfsense_rewrite_config
 ```
 
-        Rewrite pfSense config.xml
+        Rewrites pfSense's config.xml using native tools to reproduce
+        formatting.
 
 ADDED IN: version 0.5.3 of pfsensible.core
 
@@ -18,6 +19,4 @@ EXAMPLES:
 - name: Rewrite pfSense config.xml
   pfsense_rewrite_config:
 
-
-RETURN VALUES:
 ```

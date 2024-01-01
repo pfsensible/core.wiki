@@ -48,6 +48,12 @@ OPTIONS (= is mandatory):
         default: null
         type: str
 
+- ipprotocol
+        The IP protocol
+        choices: [inet, inet6]
+        default: inet
+        type: str
+
 - natreflection
         Allows NAT reflection to be enabled or disabled on a per-port
         forward basis.

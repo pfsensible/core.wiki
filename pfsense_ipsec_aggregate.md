@@ -275,6 +275,16 @@ OPTIONS (= is mandatory):
             default: null
             type: str
 
+        - closeaction
+            Set this option to control the behavior when the remote
+            peer unexpectedly closes a child SA (P2).  New in pfSense
+            2.5.2.
+            choices: ['', none, start, trap]
+            default: ''
+            type: str
+            added in: version 0.5.2 of pfsensible.core
+
+
         = descr
             The description of the IPsec tunnel
             default: null
@@ -430,8 +440,9 @@ OPTIONS (= is mandatory):
 
         - responderonly
             Enable this option to never initiate this connection from
-            this side, only respond to incoming requests.
-            default: false
+            this side, only respond to incoming requests.  Removed in
+            pfSense 2.5.2.
+            default: null
             type: bool
 
         - splitconn
@@ -439,6 +450,13 @@ OPTIONS (= is mandatory):
             multiple phase 2 configurations
             default: false
             type: bool
+
+        - startaction
+            Set this option to force specific initiation/responder
+            behavior for child SA (P2) entries.  New in pfSense 2.5.2.
+            choices: ['', none, start, trap]
+            default: ''
+            type: str
 
         - state
             State in which to leave the IPsec tunnel

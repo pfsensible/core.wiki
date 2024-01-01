@@ -121,6 +121,11 @@ OPTIONS (= is mandatory):
         default: null
         type: str
 
+- queue_error
+        Raise an error if a specified queue is missing
+        default: true
+        type: bool
+
 - quick
         Set this option to apply this action to traffic that matches
         this rule immediately
