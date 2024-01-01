@@ -215,7 +215,7 @@ OPTIONS (= is mandatory):
         default: present
         type: str
 
-- strictuserdn
+- strictusercn
         Enforce a match between the common name of the client
         certificate and the username given at login.
         default: false
