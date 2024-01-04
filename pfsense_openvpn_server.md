@@ -244,7 +244,8 @@ OPTIONS (= is mandatory):
         type: str
 
 - shared_key
-        Pre-shared key for shared key modes.
+        Pre-shared key for shared key modes.  If set to 'generate' it
+        will create a key if one does not already exist.
         default: null
         type: str
 
